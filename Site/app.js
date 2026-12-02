@@ -14,6 +14,21 @@ python -m pytest backend/tests -q
 cd frontend && npm run build`,
 };
 
+// Theme toggle (persisted)
+const rootEl = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("xhnids-site-theme");
+if (savedTheme === "dark" || savedTheme === "light") {
+  rootEl.setAttribute("data-theme", savedTheme);
+}
+
+themeToggle?.addEventListener("click", () => {
+  const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  rootEl.setAttribute("data-theme", next);
+  localStorage.setItem("xhnids-site-theme", next);
+});
+
+// Mobile menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -29,6 +44,54 @@ if (menuToggle && navLinks) {
     });
   });
 }
+
+// Scroll-spy active nav highlight
+const navAnchors = Array.from(document.querySelectorAll(".nav-links a[data-section]"));
+const sections = navAnchors
+  .map((a) => document.getElementById(a.dataset.section || ""))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && sections.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach((a) => {
+            a.classList.toggle("active", a.dataset.section === id);
+          });
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+// Architecture level filter pills
+const filterPills = document.querySelectorAll(".filter-pill");
+const levelRows = document.querySelectorAll("#levelsTableBody tr");
+
+filterPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    filterPills.forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    const group = pill.dataset.levelGroup || "all";
+    levelRows.forEach((row) => {
+      const show = group === "all" || row.dataset.group === group;
+      row.classList.toggle("hidden-row", !show);
+    });
+  });
+});
+
+// Inline Live Console iframe loader
+const loadIframeBtn = document.getElementById("loadIframeBtn");
+const consoleBody = document.getElementById("consolePreviewBody");
+
+loadIframeBtn?.addEventListener("click", () => {
+  if (!consoleBody) return;
+  consoleBody.innerHTML = `<iframe class="console-iframe" src="https://shii9.github.io/X-HNIDS/" title="X-HNIDS Live SOC Console" loading="lazy"></iframe>`;
+});
 
 // Quick Start tabs & copy
 const codeBlock = document.getElementById("codeBlock");
@@ -46,19 +109,17 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
-if (copyBtn) {
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(SNIPPETS[activeTab]);
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => {
-        copyBtn.textContent = "Copy";
-      }, 1500);
-    } catch {
-      copyBtn.textContent = "Copy failed";
-    }
-  });
-}
+copyBtn?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(SNIPPETS[activeTab]);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => {
+      copyBtn.textContent = "Copy";
+    }, 1500);
+  } catch {
+    copyBtn.textContent = "Copy failed";
+  }
+});
 
 // Diagram lightbox
 const lightbox = document.getElementById("lightbox");
