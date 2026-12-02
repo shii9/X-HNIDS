@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-HNIDS — Explainable Hybrid Network Intrusion Detection System</title>
+  <meta
+    name="description"
+    content="X-HNIDS: A 10-level, fail-closed Explainable Hybrid Network Intrusion Detection System combining passive telemetry, 3-branch stacked ML, CatBoost fusion, and SHAP/LIME explainability."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Google-Sites-style Top Navigation Bar -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">X</span>
+        <span class="brand-text">
+          <strong>X-HNIDS</strong>
+          <small>Hybrid Network Defense</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#dataset">Dataset &amp; Features</a>
+        <a href="#evaluation">Evaluation &amp; XAI</a>
+        <a href="#quickstart">Setup &amp; Docs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://shii9.github.io/X-HNIDS/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Console
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">10-LEVEL FAIL-CLOSED NIDS &bull; UNSW-NB15 BENCHMARK</div>
+      <h1>Explainable Hybrid Network Intrusion Detection System</h1>
+      <p class="hero-subtitle">
+        Bridging rigorous zero-leakage intrusion detection research with passive SOC operations:
+        Npcap, Zeek, and Suricata telemetry paired with a 3-branch heterogeneous ensemble,
+        CatBoost meta-fusion, calibrated abstention, and asynchronous SHAP/LIME explainability.
+      </p>
+      <div class="hero-cta">
+        <a
+          class="btn btn-primary"
+          href="https://shii9.github.io/X-HNIDS/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Launch Live SOC Console &rarr;
+        </a>
+        <a
+          class="btn btn-outline-light"
+          href="https://github.com/shii9/X-HNIDS"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repository
+        </a>
+        <a
+          class="btn btn-outline-light"
+          href="https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          UNSW-NB15 Dataset
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Column KPI Strip -->
+  <section class="kpi-strip">
+    <div class="container kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">257,673</div>
+        <div class="kpi-label">UNSW-NB15 Flows</div>
+        <div class="kpi-sub">175,341 dev &bull; 82,332 locked test</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">3 Branches</div>
+        <div class="kpi-label">Heterogeneous Models</div>
+        <div class="kpi-sub">Classical, Tree Ensemble, Deep Tabular</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">10 Levels</div>
+        <div class="kpi-label">End-to-End Pipeline</div>
+        <div class="kpi-sub">Packet Capture to Network Intelligence</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">188 / 188</div>
+        <div class="kpi-label">Verified Backend Tests</div>
+        <div class="kpi-sub">Strict zero-leakage &amp; parity contracts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Overview & Core Principles -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Executive Overview</span>
+        <h2>Designed for Research Fidelity and Operational Safety</h2>
+        <p>
+          X-HNIDS separates offline model development from live inference so production sensors
+          execute frozen, SHA-256-verified artifacts without data leakage or silent feature guessing.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Passive, Alert-Only Defense</h3>
+          <p>
+            No automated blocking or IPS mutation. Suricata signature alerts, ML model scores,
+            correlated severity, and analyst verdicts remain strictly separated.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Fail-Closed Feature Parity</h3>
+          <p>
+            Live scoring refuses to execute if required Zeek/flow fields are missing or fail
+            range/unit parity checks against the UNSW-NB15 research contract.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Human-in-the-Loop Governance</h3>
+          <p>
+            Analyst case verdicts are quarantined as reviewed candidates and never trigger
+            automatic online retraining or unapproved model promotion.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Architecture & 3-Branch Ensemble -->
+  <section class="section section-alt" id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">System Architecture</span>
+        <h2>Methodology &amp; 10-Level Architecture</h2>
+        <p>
+          Three parallel detection branches feed duplicate-group-safe out-of-fold (OOF)
+          meta-features into a CatBoost meta-learner with development-only temperature scaling.
+        </p>
+      </div>
+
+      <div class="diagram-card">
+        <div class="diagram-toolbar">
+          <span>Full Pipeline &amp; Leakage-Control Architecture</span>
+          <button type="button" class="btn-link" id="openZoom">Click image to enlarge</button>
+        </div>
+        <img
+          src="assets/architecture.png"
+          alt="X-HNIDS Methodology and 10-Level Architecture Diagram"
+          class="diagram-img"
+          id="archImage"
+        />
+      </div>
+
+      <div class="card-grid-3 mt-lg">
+        <article class="card accent-blue">
+          <span class="pill blue">Branch 1</span>
+          <h3>Interpretable + Anomaly</h3>
+          <p class="card-models">Decision Tree + Isolation Forest</p>
+          <p>
+            Provides transparent rule-based baselines alongside unsupervised anomaly scoring for
+            binary Normal / Attack threat evidence.
+          </p>
+        </article>
+        <article class="card accent-green">
+          <span class="pill green">Branch 2</span>
+          <h3>Supervised Multiclass Ensemble</h3>
+          <p class="card-models">XGBoost + Random Forest + ExtraTrees</p>
+          <p>
+            Combines gradient-boosted and randomized decision trees via development-weighted
+            soft-voting probabilities across 10 classes.
+          </p>
+        </article>
+        <article class="card accent-purple">
+          <span class="pill purple">Branch 3</span>
+          <h3>Deep-Tabular Learning</h3>
+          <p class="card-models">ResMLP + TabNet</p>
+          <p>
+            Captures nonlinear feature interactions through residual tabular MLPs and attentive
+            sequential feature selection.
+          </p>
+        </article>
+      </div>
+
+      <div class="table-card mt-lg">
+        <div class="table-header">
+          <h3>10-Level Architectural Breakdown</h3>
+          <span>Levels 1&ndash;10 Integrated &amp; Contract-Verified</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Subsystem</th>
+                <th>Core Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Data Sources &amp; Input</td><td>Authorized PCAP/PCAPNG upload, SHA-256 provenance, adapter enumeration, isolated lab scenarios</td></tr>
+              <tr><td><strong>2</strong></td><td>Collection &amp; Observability</td><td>Rotating 60s Npcap/dumpcap capture, Zeek <code>conn.log</code> &amp; Suricata EVE JSON ingestion, sensor health</td></tr>
+              <tr><td><strong>3</strong></td><td>Feature Integrity</td><td>Type/unit/range checks, 13 engineered features, offline-vs-live golden-vector parity gates</td></tr>
+              <tr><td><strong>4</strong></td><td>Hybrid Detection Engine</td><td>Frozen 3-branch + CatBoost meta-learner + OVR isotonic calibration inference</td></tr>
+              <tr><td><strong>5</strong></td><td>Fusion &amp; Decision Policy</td><td>Offline-validated abstention, Suricata correlation, immutable <code>decision-snapshot/1.0</code> persistence</td></tr>
+              <tr><td><strong>6</strong></td><td>Explainability &amp; Robustness</td><td>Asynchronous SHAP, LIME, and surrogate tree explanations via durable bounded queue</td></tr>
+              <tr><td><strong>7</strong></td><td>Analyst Operations</td><td>Alert triage, investigation cases, evidence timelines, reviewed-label quarantine, audit trail</td></tr>
+              <tr><td><strong>8</strong></td><td>Platform Services</td><td>Versioned FastAPI, Alembic migrations, SQLite WAL / PostgreSQL, Wazuh export, readiness gates</td></tr>
+              <tr><td><strong>9</strong></td><td>Research &amp; Governance</td><td>Artifact SHA-256 registry, locked-test evaluation, reproducible experiment tracking</td></tr>
+              <tr><td><strong>10</strong></td><td>Network Intelligence</td><td>Read-only directional communication topology projected from verified non-fixture flows</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Dataset & Features -->
+  <section class="section" id="dataset">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Dataset &amp; Feature Engineering</span>
+        <h2>UNSW-NB15 Benchmark &amp; Consensus Feature Pipeline</h2>
+        <p>
+          Developed and evaluated using the official UNSW-NB15 partition with strict fold-local
+          preprocessing and zero test-label leakage.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>Dataset Partition &amp; Classes</h3>
+          <ul class="clean-list">
+            <li><strong>Total Observations:</strong> 257,673 labeled network-flow records</li>
+            <li><strong>Development Set:</strong> 175,341 flows (all adaptive decisions &amp; tuning)</li>
+            <li><strong>Locked Test Set:</strong> 82,332 flows (withheld until pipeline freeze)</li>
+            <li><strong>10 Traffic Classes:</strong> Normal, Analysis, Backdoors, DoS, Exploits, Fuzzers, Generic, Reconnaissance, Shellcode, Worms</li>
+          </ul>
+          <div class="btn-row">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              UNSW-NB15 on Kaggle &rarr;
+            </a>
+            <a
+              class="btn btn-outline btn-sm"
+              href="https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              UNSW Canberra Source
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Feature Engineering &amp; Consensus Selection</h3>
+          <ul class="clean-list">
+            <li><strong>13 Domain Features:</strong> Deterministic row-wise ratios, byte/packet rates, TTL differentials, and load aggregations.</li>
+            <li><strong>Fold-Local Preprocessing:</strong> Imputation, clipping, scaling, encoding, and class weighting fit only inside dev folds.</li>
+            <li><strong>Multi-Method Selection (Top-25 of 55):</strong> Normalized consensus ranking across <strong>ANOVA</strong>, <strong>Mutual Information</strong>, <strong>Random Forest</strong>, and <strong>XGBoost-SHAP</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Evaluation & XAI -->
+  <section class="section section-alt" id="evaluation">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Confirmatory Evaluation &amp; XAI</span>
+        <h2>Transparent Metrics &amp; Explanation Validation</h2>
+        <p>
+          Development-split and locked-test metrics are reported separately so generalization under
+          distribution shift is never misrepresented.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>Locked-Test Confirmatory Metrics</h3>
+          <div class="metric-row">
+            <div><span class="metric-num">77.31%</span><small>Accuracy</small></div>
+            <div><span class="metric-num">0.5377</span><small>Macro-F1</small></div>
+            <div><span class="metric-num">58.99%</span><small>Balanced Acc.</small></div>
+            <div><span class="metric-num">23.91%</span><small>False Alarm Rate</small></div>
+          </div>
+          <p class="muted-note">
+            Evaluated on all <strong>82,332 locked test flows</strong> after freezing the pipeline.
+            (Development/abstract splits report <code>98.83%</code> accuracy and are kept strictly separate.)
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Explainability &amp; Perturbation Controls</h3>
+          <ul class="clean-list">
+            <li><strong>Multi-Method XAI:</strong> Permutation SHAP, repeated LIME, and Surrogate Decision Tree (<code>0.928</code> fidelity).</li>
+            <li><strong>Perturbation Sensitivity:</strong> Contrasts XAI-important features against random and low-importance controls.</li>
+            <li><strong>Analyst Decision Support:</strong> Links predicted class, calibrated confidence, and local SHAP to <strong>MITRE ATT&amp;CK</strong>, <strong>NIST</strong>, and <strong>CISA</strong> guidance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Quick Start & Documentation -->
+  <section class="section" id="quickstart">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Deployment &amp; Documentation</span>
+        <h2>Run Locally or via Docker Compose</h2>
+        <p>
+          Explore the static SOC console on GitHub Pages, or launch the full backend, database,
+          and live sensor pipeline on your workstation.
+        </p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="local">Local Setup</button>
+          <button type="button" class="tab-btn" data-tab="docker">Docker Compose</button>
+          <button type="button" class="tab-btn" data-tab="tests">Run Tests</button>
+          <button type="button" class="copy-btn" id="copyCmd">Copy</button>
+        </div>
+        <pre id="codeBlock"><code>git clone https://github.com/shii9/X-HNIDS.git
+cd X-HNIDS
+cp .env.example .env
+pip install -r backend/requirements.txt
+python -m alembic -c backend/alembic.ini upgrade head
+uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8001</code></pre>
+      </div>
+
+      <div class="doc-grid mt-lg">
+        <a class="doc-link" href="https://github.com/shii9/X-HNIDS/blob/main/STATUS.md" target="_blank" rel="noopener noreferrer">
+          <strong>STATUS.md</strong><span>Truthfulness &amp; gate verification ledger</span>
+        </a>
+        <a class="doc-link" href="https://github.com/shii9/X-HNIDS/blob/main/docs/architecture/SYSTEM_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
+          <strong>System Architecture</strong><span>10-level architecture &amp; boundaries</span>
+        </a>
+        <a class="doc-link" href="https://github.com/shii9/X-HNIDS/blob/main/docs/research/EVALUATION_PROTOCOL.md" target="_blank" rel="noopener noreferrer">
+          <strong>Evaluation Protocol</strong><span>Benchmark splits &amp; metrics</span>
+        </a>
+        <a class="doc-link" href="https://github.com/shii9/X-HNIDS/blob/main/docs/operations/RUNBOOK.md" target="_blank" rel="noopener noreferrer">
+          <strong>Operations Runbook</strong><span>Startup, sensors, &amp; triage</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>X-HNIDS</strong> &mdash; Explainable Hybrid Network Intrusion Detection System
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/shii9/X-HNIDS" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://shii9.github.io/X-HNIDS/" target="_blank" rel="noopener noreferrer">Live Console</a>
+        <a href="https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15" target="_blank" rel="noopener noreferrer">UNSW-NB15 Dataset</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Architecture Diagram -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="closeZoom" aria-label="Close enlarged diagram">&times;</button>
+    <img src="assets/architecture.png" alt="Enlarged X-HNIDS Architecture Diagram" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
