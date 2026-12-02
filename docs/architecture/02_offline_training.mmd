@@ -1,0 +1,24 @@
+flowchart TB
+  A["UNSW-NB15 Official Development Set"] --> B["Integrity + deterministic 13 features"]
+  B --> C["Nested group-aware development folds"]
+  C --> D["Fold-local impute / clip / scale / encode"]
+  D --> E["Feature consensus: ANOVA / MI / RF / XGBoost-SHAP"]
+  E --> F["Stable selected feature set"]
+  subgraph BR["Three parallel branches"]
+    G["B1: Decision Tree + Isolation Forest — binary evidence"]
+    H["B2: XGBoost + RF + ExtraTrees — 10-class probabilities"]
+    I["B3: ResMLP + TabNet — 10-class probabilities"]
+  end
+  F --> G & H & I
+  G & H & I --> J["Group-safe OOF meta-features — training only"]
+  J --> K["CatBoost stacking + development-only calibration"]
+  K --> L["Freeze preprocess + branches + fusion + label map"]
+  L --> M["Official locked test evaluation — read labels only here"]
+  M --> N["Ablations + metrics + errors + uncertainty"]
+  N --> O["Permutation SHAP + repeated LIME + surrogate fidelity"]
+  O --> P["Robustness, stability + analyst guidance audit"]
+  P --> Q["Research report + model registry candidate"]
+  classDef base fill:#e6f0fa,stroke:#2c6990,color:#142f45
+  classDef branches fill:#e7f5e9,stroke:#468d4a,color:#1c3e25
+  class G,H,I branches
+  class A,B,C,D,E,F,J,K,L,M,N,O,P,Q base

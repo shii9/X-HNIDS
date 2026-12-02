@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "X-HNIDS PCAP Provenance Record",
+  "description": "Integrity and provenance record for a PCAP file, validated without parsing untrusted payloads.",
+  "type": "object",
+  "required": [
+    "pcap_id",
+    "filename",
+    "sha256",
+    "file_size_bytes",
+    "source_id",
+    "registered_utc",
+    "schema_version"
+  ],
+  "properties": {
+    "pcap_id": {
+      "type": "string",
+      "pattern": "^PCAP-[0-9]{4,8}$",
+      "description": "Unique PCAP identifier"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "pattern": "^[a-zA-Z0-9_\\-\\.]+\\.pcap(ng)?$",
+      "description": "Safe filename - no path separators or special characters"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "file_size_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9]{2,6}-[0-9]{3,6}$",
+      "description": "Reference to the parent source manifest"
+    },
+    "registered_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "capture_metadata": {
+      "type": "object",
+      "properties": {
+        "capture_start_utc": {"type": "string", "format": "date-time"},
+        "capture_end_utc": {"type": "string", "format": "date-time"},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "packet_count": {"type": "integer", "minimum": 0},
+        "snap_length": {"type": "integer", "minimum": 1},
+        "link_type": {"type": "string"}
+      }
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "has_ground_truth": {"type": "boolean"},
+        "label_source": {"type": "string"},
+        "dataset_name": {"type": "string"},
+        "attack_categories": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "verified_by": {"type": "string"},
+        "verified_date": {"type": "string", "format": "date"},
+        "verification_method": {
+          "type": "string",
+          "enum": ["sha256_match", "sha256_plus_header_check"]
+        }
+      }
+    }
+  }
+}

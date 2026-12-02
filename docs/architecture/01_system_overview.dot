@@ -1,0 +1,36 @@
+digraph XHNIDS {
+ graph [fontname="DejaVu Sans",fontsize=21,label="X-HNIDS | Research-Grounded Network Intrusion Detection",labelloc=t,pad="0.35",bgcolor="#FFFFFF",ranksep="0.45",nodesep="0.48",splines=ortho,rankdir=TB];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",penwidth=1.3,margin="0.18,0.12",color="#477993",fontcolor="#183244",fillcolor="#EAF4FC"];
+ edge [color="#476F89",arrowsize=0.75,penwidth=1.5,fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_research {label="A  •  OFFLINE RESEARCH & MODEL GOVERNANCE";labelloc=t;fontname="DejaVu Sans";fontsize=14;color="#8AA8C0";style="rounded,filled";fillcolor="#F4F8FC";
+ r1 [label="UNSW-NB15 development / locked test"];
+ r2 [label="Integrity + 13 engineered features"];
+ r3 [label="ANOVA • MI • RF • XGBoost-SHAP"];
+ r4 [label="3 branches + group-safe OOF training"];
+ r5 [label="CatBoost stack + calibration"];
+ r6 [label="Ablation • held-out metrics • XAI • robustness"];
+ r7 [label="Validated and approved model bundle",fillcolor="#DFF1E7",color="#3D8D6A"];
+ r1->r2->r3->r4->r5->r6->r7;
+ }
+ subgraph cluster_live {label="B  •  LIVE OBSERVABILITY & ANALYST OPERATIONS";labelloc=t;fontname="DejaVu Sans";fontsize=14;color="#76A6A0";style="rounded,filled";fillcolor="#F2FAF7";
+ o1 [label="Live SPAN / PCAP / isolated lab",fillcolor="#E4F3EE",color="#438B77"];
+ o2 [label="Zeek / NFStream flow telemetry",fillcolor="#E4F3EE",color="#438B77"];
+ o3 [label="Strict feature contract + parity gate",fillcolor="#FFF0D9",color="#B78537"];
+ o4 [label="Frozen DT+IF • XGB+RF+ET • ResMLP+TabNet",fillcolor="#E4F3EE",color="#438B77"];
+ o5 [label="Frozen CatBoost + calibrated uncertainty",fillcolor="#E4F3EE",color="#438B77"];
+ o6 [label="Evidence correlation with Suricata",fillcolor="#FFF0D9",color="#B78537"];
+ o7 [label="Alerts • cases • asynchronous SHAP / LIME",fillcolor="#EDEAF9",color="#7E70BA"];
+ o8 [label="SOC web console • audit • SIEM export",fillcolor="#EDEAF9",color="#7E70BA"];
+ o1->o2->o3->o4->o5->o6->o7->o8;
+ }
+ {rank=same; r1; o1;}
+ r7->o3 [color="#3D8D6A",style=dashed,constraint=false];
+ subgraph cluster_feedback {label="C  •  CONTROLLED LEARNING / REVIEW";labelloc=t;style="rounded,filled";fillcolor="#FEF8EA";color="#DBBB73";fontname="DejaVu Sans";fontsize=14;
+ f1 [label="Analyst-reviewed, evidence-linked labels",fillcolor="#FFF0D9",color="#B78537"];
+ f2 [label="Quarantine • QA • independent retraining",fillcolor="#FFF0D9",color="#B78537"];
+ f3 [label="Shadow evaluation • approval • rollback",fillcolor="#FFF0D9",color="#B78537"];
+ f1->f2->f3;
+ }
+ o8->f1 [style=dashed,color="#B78537"];
+ f3->r7 [style=dashed,constraint=false,color="#B78537"];
+}

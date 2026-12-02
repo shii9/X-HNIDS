@@ -1,0 +1,16 @@
+{
+  "bundle_id": "PENDING-UPLOADED-ARTIFACTS",
+  "version": "0.0.0-template",
+  "training_dataset": "UNSW-NB15",
+  "contract_version": "PENDING",
+  "preprocessing_hash": "PENDING-64-CHAR-LOWERCASE-SHA256",
+  "class_order": ["Normal", "Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic", "Reconnaissance", "Shellcode", "Worms"],
+  "selected_features_ordered": [],
+  "engineered_feature_definitions": [],
+  "meta_features_ordered": [],
+  "models": {},
+  "calibration": {"status": "pending", "method": "PENDING", "reference": null},
+  "approval": {"status": "uploaded_untrusted", "approved_by": null},
+  "dependencies": {"python": "PENDING"},
+  "golden_vectors": []
+}

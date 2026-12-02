@@ -1,0 +1,29 @@
+flowchart TB
+  L1["LEVEL 1 · Data Sources and Traffic Input<br/>Live/SPAN · PCAP · Isolated Lab"]
+  L2["LEVEL 2 · Traffic Collection and Observability<br/>Zeek/NFStream · Suricata · Session Context"]
+  L3["LEVEL 3 · Feature Integrity and Preprocessing<br/>Contract · Integrity · 13 Features · Frozen Preprocess"]
+  L4["LEVEL 4 · Hybrid Detection Engine<br/>DT+IF · XGB+RF+ET · ResMLP+TabNet"]
+  L5["LEVEL 5 · Fusion, Calibration, and Decision<br/>Offline OOF · CatBoost · Calibration · Correlation"]
+  L6["LEVEL 6 · Explainability and Robustness<br/>SHAP · Repeated LIME · Surrogate · Stability"]
+  L7["LEVEL 7 · Analyst Operations<br/>Alerts · Investigation · Cases · Audit"]
+  L8["LEVEL 8 · Platform and Integration Services<br/>API · Storage · SIEM · Notifications"]
+  L9["LEVEL 9 · Offline Research and Governance<br/>Training · Evaluation · Registry · Approved Redeployment"]
+
+  L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7 --> L8 --> L9
+  L5 -. "basic case workflow may start" .-> L7
+  L9 -. "approved frozen bundle" .-> L3
+  L7 -. "reviewed labels only" .-> L9
+  L2 -. "independent signature evidence" .-> L5
+
+  classDef source fill:#e8f3fc,stroke:#36759a,color:#142f44
+  classDef prep fill:#eaf7ef,stroke:#3c8c5a,color:#163524
+  classDef detect fill:#fff4dc,stroke:#c48a2d,color:#493510
+  classDef explain fill:#f5ecff,stroke:#7b5ba7,color:#352247
+  classDef ops fill:#edf2fb,stroke:#4c70a8,color:#1f3554
+  classDef gov fill:#eeeeee,stroke:#666666,color:#222222
+  class L1,L2 source
+  class L3 prep
+  class L4,L5 detect
+  class L6 explain
+  class L7,L8 ops
+  class L9 gov

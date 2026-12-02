@@ -1,0 +1,39 @@
+version: '1.0'
+mode: design_only
+note: No actual attack executor included. Lab scenarios require isolated target allowlists and reviewed approvals.
+scenarios:
+  - scenario_id: LAB-REC-01
+    name: Bounded reconnaissance
+    truth_source: lab_controller_and_flow_logs
+    max_duration_seconds: 60
+    network: isolated_only
+    allowed_targets:
+      - 192.168.56.10
+      - 192.168.56.20
+    schema_version: '1.0'
+  - scenario_id: LAB-AUTH-01
+    name: Repeated failed login to mock service
+    truth_source: mock_service_auth_log
+    max_duration_seconds: 60
+    network: isolated_only
+    allowed_targets:
+      - 192.168.56.30
+    schema_version: '1.0'
+  - scenario_id: LAB-HTTP-01
+    name: Rate-limited requests to lab web server
+    truth_source: web_server_access_log
+    max_duration_seconds: 60
+    network: isolated_only
+    allowed_targets:
+      - 192.168.56.40
+    schema_version: '1.0'
+  - scenario_id: LAB-PCAP-01
+    name: Labeled PCAP replay
+    truth_source: approved_capture_metadata
+    max_duration_seconds: 300
+    network: isolated_only
+    allowed_targets:
+      - 192.168.56.10
+      - 192.168.56.50
+    schema_version: '1.0'
+

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://x-hnids.local/contracts/feature-contract.schema.json",
+  "title": "X-HNIDS feature contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "version",
+    "mode",
+    "status",
+    "model_compatible",
+    "source_schema_version",
+    "required_inputs",
+    "features",
+    "blockers"
+  ],
+  "properties": {
+    "contract_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "mode": {"enum": ["benchmark_compat", "neutral_live"]},
+    "status": {"enum": ["ready", "blocked_reference_required"]},
+    "model_compatible": {"type": "boolean"},
+    "source_schema_version": {"const": "1.0"},
+    "description": {"type": "string"},
+    "required_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "nullable", "unit"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"enum": ["integer", "number", "string"]},
+          "nullable": {"type": "boolean"},
+          "minimum": {"type": "number"},
+          "maximum": {"type": "number"},
+          "unit": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "unit", "dependencies", "formula"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"enum": ["number", "string"]},
+          "unit": {"type": ["string", "null"]},
+          "dependencies": {"type": "array", "items": {"type": "string"}},
+          "formula": {"type": "string"}
+        }
+      }
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "reference_requirements": {"type": "array", "items": {"type": "string"}}
+  }
+}

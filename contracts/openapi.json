@@ -1,0 +1,4201 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "X-HNIDS Starter API",
+    "description": "Local-only starter; no trained model or live packet sensor bundled.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/sources/manifests/validate": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Validate Manifest",
+        "description": "Validate a source manifest against the schema and provenance rules.\n\nDoes NOT register the source \u2014 use POST /sources/manifests to register.",
+        "operationId": "validate_manifest_api_v1_sources_manifests_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceManifestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/manifests": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Register Manifest",
+        "description": "Validate and register a source manifest. Rejects invalid manifests.",
+        "operationId": "register_manifest_api_v1_sources_manifests_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceManifestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/pcap/validate": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Validate Pcap",
+        "description": "Validate a PCAP provenance record (hash check, no payload parsing).",
+        "operationId": "validate_pcap_api_v1_sources_pcap_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PcapProvenanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/lab/validate": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Validate Lab",
+        "description": "Validate a lab scenario definition \u2014 enforces isolation and no commands.",
+        "operationId": "validate_lab_api_v1_sources_lab_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/hardware-checklist/validate": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Validate Hardware Checklist",
+        "description": "Validate a hardware evidence checklist for live/SPAN sources.\n\nThis does NOT auto-verify anything \u2014 a human must supply the evidence.",
+        "operationId": "validate_hardware_checklist_api_v1_sources_hardware_checklist_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HardwareChecklistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/interfaces": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "List Network Interfaces",
+        "description": "List network adapters on the local machine with live IP, MAC, and stats.",
+        "operationId": "list_network_interfaces_api_v1_sources_interfaces_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/live/capture": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Trigger Live Capture",
+        "description": "Sample the host connection table; this is not full packet capture.",
+        "operationId": "trigger_live_capture_api_v1_sources_live_capture_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveCaptureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/live/status": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Live Packet Sensor Status",
+        "description": "Report the local rotating full-packet sensor without exposing its secrets.",
+        "operationId": "live_packet_sensor_status_api_v1_sources_live_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/pcap/upload-binary": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Upload Binary Pcap",
+        "description": "Upload bounded raw PCAP bytes without base64 expansion.",
+        "operationId": "upload_binary_pcap_api_v1_sources_pcap_upload_binary_post",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          },
+          {
+            "name": "auto_ingest",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Auto Ingest"
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "SRC-PCAP-001",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/pcap/upload": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Upload And Parse Pcap",
+        "description": "Upload and parse a PCAP/PCAPNG file safely.\n\nExtracts metadata, SHA-256 hash, packet counts, protocol stats, and 5-tuple flows.\nOptionally ingests the flows into the database.",
+        "operationId": "upload_and_parse_pcap_api_v1_sources_pcap_upload_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PcapUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/pcap/ingest-flows": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Ingest Pcap Flows",
+        "description": "Ingest extracted PCAP flows into the database.",
+        "operationId": "ingest_pcap_flows_api_v1_sources_pcap_ingest_flows_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PcapIngestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/flows": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "List Source Flows",
+        "description": "Retrieve recent flows, applying database filters before the row limit.",
+        "operationId": "list_source_flows_api_v1_sources_flows_get",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Origin"
+            }
+          },
+          {
+            "name": "protocol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Protocol"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/summary": {
+      "get": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Get Sources Dashboard Summary",
+        "description": "Summary metrics for the Level 1 Dashboard.",
+        "operationId": "get_sources_dashboard_summary_api_v1_sources_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/sensors/register": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Register Sensor",
+        "description": "Register a new sensor and receive its API key.\n\nThe key is returned ONCE and is not recoverable \u2014 store it securely.",
+        "operationId": "register_sensor_api_v1_collector_sensors_register_post",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensorRegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/sensors/rotate-key": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Rotate Sensor Key",
+        "description": "Rotate API key for an existing sensor.",
+        "operationId": "rotate_sensor_key_api_v1_collector_sensors_rotate_key_post",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensorRotateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/sensors": {
+      "get": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "List Registered Sensors",
+        "description": "List all registered sensors (no key material exposed).",
+        "operationId": "list_registered_sensors_api_v1_collector_sensors_get",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/zeek/submit": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Submit Zeek Records",
+        "description": "Submit Zeek conn.log JSON records from an authenticated sensor.\n\nRequires headers: X-Sensor-ID, Authorization: Bearer <api_key>.",
+        "operationId": "submit_zeek_records_api_v1_collector_zeek_submit_post",
+        "parameters": [
+          {
+            "name": "x-sensor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Sensor-Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZeekSubmitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/suricata/submit": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Submit Suricata Events",
+        "description": "Submit Suricata EVE JSON events from an authenticated sensor.\n\nRequires headers: X-Sensor-ID, Authorization: Bearer <api_key>.\nAccepts event_type: alert, flow, stats, dns, http, tls.",
+        "operationId": "submit_suricata_events_api_v1_collector_suricata_submit_post",
+        "parameters": [
+          {
+            "name": "x-sensor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Sensor-Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuricataSubmitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/heartbeat": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Sensor Heartbeat",
+        "description": "Authenticated sensor heartbeat. Updates health store.",
+        "operationId": "sensor_heartbeat_api_v1_collector_heartbeat_post",
+        "parameters": [
+          {
+            "name": "x-sensor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Sensor-Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/pcap/analyze": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Analyze Pcap With Tools",
+        "description": "Run Zeek and/or Suricata on a PCAP file via WSL, then ingest results.\n\nThis is the primary path for Step A (Zeek) and Step B (Suricata) verification.\nRequires the collector administrator token and an allowlisted PCAP root.",
+        "operationId": "analyze_pcap_with_tools_api_v1_collector_pcap_analyze_post",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PcapAnalyzeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/health/sensors": {
+      "get": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Get All Sensor Health",
+        "description": "Return health snapshots for all known sensors.",
+        "operationId": "get_all_sensor_health_api_v1_collector_health_sensors_get",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/health/sensors/{sensor_id}": {
+      "get": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Get Sensor Health",
+        "description": "Return health snapshot for a specific sensor.",
+        "operationId": "get_sensor_health_api_v1_collector_health_sensors__sensor_id__get",
+        "parameters": [
+          {
+            "name": "sensor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sensor Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/queue/status": {
+      "get": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Get Queue Status",
+        "description": "Return queue statistics for all named queues.",
+        "operationId": "get_queue_status_api_v1_collector_queue_status_get",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/queue/replay": {
+      "post": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Replay Collector Queue",
+        "description": "Replay uncommitted events after a transient failure or restart.",
+        "operationId": "replay_collector_queue_api_v1_collector_queue_replay_post",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueueReplayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collector/summary": {
+      "get": {
+        "tags": [
+          "collector-level2"
+        ],
+        "summary": "Level2 Summary",
+        "description": "Level 2 operational summary \u2014 feeds the SOC dashboard Level 2 panel.",
+        "operationId": "level2_summary_api_v1_collector_summary_get",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/features/status": {
+      "get": {
+        "tags": [
+          "feature-integrity-level3"
+        ],
+        "summary": "Get Feature Status",
+        "operationId": "get_feature_status_api_v1_features_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/features/validate": {
+      "post": {
+        "tags": [
+          "feature-integrity-level3"
+        ],
+        "summary": "Validate Feature Record",
+        "operationId": "validate_feature_record_api_v1_features_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureValidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/features/recent": {
+      "get": {
+        "tags": [
+          "feature-integrity-level3"
+        ],
+        "summary": "Recent Feature Results",
+        "operationId": "recent_feature_results_api_v1_features_recent_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "compatible_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Compatible Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models/status": {
+      "get": {
+        "tags": [
+          "hybrid-detection-level4"
+        ],
+        "summary": "Get Model Status",
+        "operationId": "get_model_status_api_v1_models_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decisions/status": {
+      "get": {
+        "tags": [
+          "decision-fusion-level5"
+        ],
+        "summary": "Get Decision Status",
+        "operationId": "get_decision_status_api_v1_decisions_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decisions/snapshots/status": {
+      "get": {
+        "tags": [
+          "decision-fusion-level5"
+        ],
+        "summary": "Get Snapshot Status",
+        "operationId": "get_snapshot_status_api_v1_decisions_snapshots_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionSnapshotStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decisions/snapshots": {
+      "get": {
+        "tags": [
+          "decision-fusion-level5"
+        ],
+        "summary": "List Decision Snapshots",
+        "operationId": "list_decision_snapshots_api_v1_decisions_snapshots_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DecisionSnapshotRecord"
+                  },
+                  "title": "Response List Decision Snapshots Api V1 Decisions Snapshots Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decisions/snapshots/{snapshot_id}": {
+      "get": {
+        "tags": [
+          "decision-fusion-level5"
+        ],
+        "summary": "Get Decision Snapshot",
+        "operationId": "get_decision_snapshot_api_v1_decisions_snapshots__snapshot_id__get",
+        "parameters": [
+          {
+            "name": "snapshot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Snapshot Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionSnapshotRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/explanations/status": {
+      "get": {
+        "tags": [
+          "explainability-level6"
+        ],
+        "summary": "Get Explanation Status",
+        "operationId": "get_explanation_status_api_v1_explanations_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplanationReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline/status": {
+      "get": {
+        "tags": [
+          "pipeline-levels1-6"
+        ],
+        "summary": "Get Pipeline Status",
+        "operationId": "get_pipeline_status_api_v1_pipeline_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyst/status": {
+      "get": {
+        "tags": [
+          "analyst-operations-level7"
+        ],
+        "summary": "Get Analyst Status",
+        "operationId": "get_analyst_status_api_v1_analyst_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalystReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/status": {
+      "get": {
+        "tags": [
+          "platform-integration-level8"
+        ],
+        "summary": "Get Platform Status",
+        "operationId": "get_platform_status_api_v1_platform_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/exports/wazuh/alerts/{alert_id}": {
+      "get": {
+        "tags": [
+          "platform-integration-level8"
+        ],
+        "summary": "Preview Wazuh Alert",
+        "operationId": "preview_wazuh_alert_api_v1_platform_exports_wazuh_alerts__alert_id__get",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WazuhAlertPreview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/status": {
+      "get": {
+        "tags": [
+          "research-governance-level9"
+        ],
+        "summary": "Get Research Status",
+        "operationId": "get_research_status_api_v1_research_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats": {
+      "get": {
+        "summary": "Stats",
+        "operationId": "stats_api_v1_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/flows": {
+      "post": {
+        "summary": "Ingest Flow",
+        "operationId": "ingest_flow_api_v1_flows_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/suricata": {
+      "post": {
+        "summary": "Ingest Suricata",
+        "operationId": "ingest_suricata_api_v1_suricata_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases": {
+      "get": {
+        "summary": "List Cases",
+        "operationId": "list_cases_api_v1_cases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Case",
+        "operationId": "create_case_api_v1_cases_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}": {
+      "get": {
+        "summary": "Get Case",
+        "operationId": "get_case_api_v1_cases__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update Case",
+        "operationId": "update_case_api_v1_cases__case_id__patch",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{case_id}/labels": {
+      "post": {
+        "summary": "Review Case",
+        "operationId": "review_case_api_v1_cases__case_id__labels_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalystGates": {
+        "properties": {
+          "case_lifecycle_implemented": {
+            "type": "boolean",
+            "title": "Case Lifecycle Implemented"
+          },
+          "linked_evidence_provenance": {
+            "type": "boolean",
+            "title": "Linked Evidence Provenance"
+          },
+          "review_history_implemented": {
+            "type": "boolean",
+            "title": "Review History Implemented"
+          },
+          "append_only_audit_api": {
+            "type": "boolean",
+            "title": "Append Only Audit Api"
+          },
+          "no_auto_training_enforced": {
+            "type": "boolean",
+            "title": "No Auto Training Enforced"
+          },
+          "analyst_identity_and_rbac": {
+            "type": "boolean",
+            "title": "Analyst Identity And Rbac"
+          },
+          "level_5_decisions_integrated": {
+            "type": "boolean",
+            "title": "Level 5 Decisions Integrated"
+          },
+          "level_6_explanations_integrated": {
+            "type": "boolean",
+            "title": "Level 6 Explanations Integrated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_lifecycle_implemented",
+          "linked_evidence_provenance",
+          "review_history_implemented",
+          "append_only_audit_api",
+          "no_auto_training_enforced",
+          "analyst_identity_and_rbac",
+          "level_5_decisions_integrated",
+          "level_6_explanations_integrated"
+        ],
+        "title": "AnalystGates"
+      },
+      "AnalystInventory": {
+        "properties": {
+          "cases": {
+            "type": "integer",
+            "title": "Cases"
+          },
+          "open_cases": {
+            "type": "integer",
+            "title": "Open Cases"
+          },
+          "linked_evidence": {
+            "type": "integer",
+            "title": "Linked Evidence"
+          },
+          "reviewed_verdicts": {
+            "type": "integer",
+            "title": "Reviewed Verdicts"
+          },
+          "case_audit_events": {
+            "type": "integer",
+            "title": "Case Audit Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cases",
+          "open_cases",
+          "linked_evidence",
+          "reviewed_verdicts",
+          "case_audit_events"
+        ],
+        "title": "AnalystInventory"
+      },
+      "AnalystReadinessResponse": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 7,
+            "title": "Level"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "analyst-operations/1.0",
+            "title": "Contract Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "core_not_ready",
+              "operational_core_upstream_gated",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "core_enabled": {
+            "type": "boolean",
+            "title": "Core Enabled"
+          },
+          "fully_enabled": {
+            "type": "boolean",
+            "title": "Fully Enabled"
+          },
+          "gates": {
+            "$ref": "#/components/schemas/AnalystGates"
+          },
+          "inventory": {
+            "$ref": "#/components/schemas/AnalystInventory"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/AnalystUpstream"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "safety_invariants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Invariants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "contract_version",
+          "status",
+          "reason",
+          "core_enabled",
+          "fully_enabled",
+          "gates",
+          "inventory",
+          "upstream",
+          "capabilities",
+          "safety_invariants"
+        ],
+        "title": "AnalystReadinessResponse"
+      },
+      "AnalystUpstream": {
+        "properties": {
+          "level_5_status": {
+            "type": "string",
+            "title": "Level 5 Status"
+          },
+          "level_5_decision_enabled": {
+            "type": "boolean",
+            "title": "Level 5 Decision Enabled"
+          },
+          "level_6_status": {
+            "type": "string",
+            "title": "Level 6 Status"
+          },
+          "level_6_explanation_enabled": {
+            "type": "boolean",
+            "title": "Level 6 Explanation Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level_5_status",
+          "level_5_decision_enabled",
+          "level_6_status",
+          "level_6_explanation_enabled"
+        ],
+        "title": "AnalystUpstream"
+      },
+      "CaseIn": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Title"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Priority",
+            "default": "medium"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "alert_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert Id"
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Actor",
+            "default": "local_analyst"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "CaseIn"
+      },
+      "CaseUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "investigating",
+              "closed"
+            ],
+            "title": "Status"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Actor",
+            "default": "local_analyst"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "CaseUpdate"
+      },
+      "DecisionField": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "nullable": {
+            "type": "boolean",
+            "title": "Nullable"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "nullable",
+          "description"
+        ],
+        "title": "DecisionField"
+      },
+      "DecisionGates": {
+        "properties": {
+          "level_4_serving_enabled": {
+            "type": "boolean",
+            "title": "Level 4 Serving Enabled"
+          },
+          "meta_feature_order_validated": {
+            "type": "boolean",
+            "title": "Meta Feature Order Validated"
+          },
+          "catboost_hash_verified": {
+            "type": "boolean",
+            "title": "Catboost Hash Verified"
+          },
+          "calibration_validated": {
+            "type": "boolean",
+            "title": "Calibration Validated"
+          },
+          "abstention_policy_validated": {
+            "type": "boolean",
+            "title": "Abstention Policy Validated"
+          },
+          "correlation_policy_validated": {
+            "type": "boolean",
+            "title": "Correlation Policy Validated"
+          },
+          "golden_decisions_validated": {
+            "type": "boolean",
+            "title": "Golden Decisions Validated"
+          },
+          "human_approved": {
+            "type": "boolean",
+            "title": "Human Approved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level_4_serving_enabled",
+          "meta_feature_order_validated",
+          "catboost_hash_verified",
+          "calibration_validated",
+          "abstention_policy_validated",
+          "correlation_policy_validated",
+          "golden_decisions_validated",
+          "human_approved"
+        ],
+        "title": "DecisionGates"
+      },
+      "DecisionReadinessResponse": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 5,
+            "title": "Level"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "decision-fusion/1.0",
+            "title": "Contract Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "blocked_level_4",
+              "fusion_not_configured",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "decision_enabled": {
+            "type": "boolean",
+            "title": "Decision Enabled"
+          },
+          "policy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Id"
+          },
+          "lifecycle_status": {
+            "type": "string",
+            "title": "Lifecycle Status"
+          },
+          "artifact_count": {
+            "type": "integer",
+            "title": "Artifact Count"
+          },
+          "required_artifact_count": {
+            "type": "integer",
+            "title": "Required Artifact Count"
+          },
+          "policy_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Error"
+          },
+          "snapshot_contract": {
+            "$ref": "#/components/schemas/SnapshotContractInfo"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/DecisionUpstream"
+          },
+          "gates": {
+            "$ref": "#/components/schemas/DecisionGates"
+          },
+          "decision_fields": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionField"
+            },
+            "type": "array",
+            "title": "Decision Fields"
+          },
+          "display_states": {
+            "items": {
+              "$ref": "#/components/schemas/DisplayState"
+            },
+            "type": "array",
+            "title": "Display States"
+          },
+          "correlation_sources": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "model",
+                "anomaly",
+                "suricata",
+                "context"
+              ]
+            },
+            "type": "array",
+            "title": "Correlation Sources"
+          },
+          "safety_invariants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Invariants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "contract_version",
+          "status",
+          "reason",
+          "decision_enabled",
+          "policy_id",
+          "lifecycle_status",
+          "artifact_count",
+          "required_artifact_count",
+          "policy_error",
+          "snapshot_contract",
+          "upstream",
+          "gates",
+          "decision_fields",
+          "display_states",
+          "correlation_sources",
+          "safety_invariants"
+        ],
+        "title": "DecisionReadinessResponse"
+      },
+      "DecisionSnapshotRecord": {
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "title": "Snapshot Id"
+          },
+          "content_sha256": {
+            "type": "string",
+            "title": "Content Sha256"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "decision-snapshot/1.0",
+            "title": "Contract Version"
+          },
+          "model_bundle_id": {
+            "type": "string",
+            "title": "Model Bundle Id"
+          },
+          "model_contract_hash": {
+            "type": "string",
+            "title": "Model Contract Hash"
+          },
+          "feature_contract_hash": {
+            "type": "string",
+            "title": "Feature Contract Hash"
+          },
+          "input_hash": {
+            "type": "string",
+            "title": "Input Hash"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Refs"
+          },
+          "branch_evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Branch Evidence"
+          },
+          "decision": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Decision"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "content_sha256",
+          "contract_version",
+          "model_bundle_id",
+          "model_contract_hash",
+          "feature_contract_hash",
+          "input_hash",
+          "source_refs",
+          "branch_evidence",
+          "decision",
+          "created_at"
+        ],
+        "title": "DecisionSnapshotRecord"
+      },
+      "DecisionSnapshotStatus": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "const": "decision-snapshot/1.0",
+            "title": "Contract Version"
+          },
+          "storage_ready": {
+            "type": "boolean",
+            "const": true,
+            "title": "Storage Ready"
+          },
+          "append_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Append Only"
+          },
+          "content_addressed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Content Addressed"
+          },
+          "public_write_enabled": {
+            "type": "boolean",
+            "const": false,
+            "title": "Public Write Enabled"
+          },
+          "snapshot_count": {
+            "type": "integer",
+            "title": "Snapshot Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_version",
+          "storage_ready",
+          "append_only",
+          "content_addressed",
+          "public_write_enabled",
+          "snapshot_count"
+        ],
+        "title": "DecisionSnapshotStatus"
+      },
+      "DecisionUpstream": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 4,
+            "title": "Level"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "serving_enabled": {
+            "type": "boolean",
+            "title": "Serving Enabled"
+          },
+          "bundle_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bundle Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "status",
+          "serving_enabled",
+          "bundle_id"
+        ],
+        "title": "DecisionUpstream"
+      },
+      "DisplayState": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "known_attack",
+              "suspicious",
+              "unknown"
+            ],
+            "title": "Value"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "description"
+        ],
+        "title": "DisplayState"
+      },
+      "ExplainerStatus": {
+        "properties": {
+          "method_id": {
+            "type": "string",
+            "enum": [
+              "permutation_shap",
+              "repeated_lime",
+              "surrogate"
+            ],
+            "title": "Method Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "status": {
+            "type": "string",
+            "const": "planned",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method_id",
+          "title",
+          "purpose",
+          "status"
+        ],
+        "title": "ExplainerStatus"
+      },
+      "ExplanationField": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "nullable": {
+            "type": "boolean",
+            "title": "Nullable"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "nullable",
+          "description"
+        ],
+        "title": "ExplanationField"
+      },
+      "ExplanationGates": {
+        "properties": {
+          "level_5_decision_enabled": {
+            "type": "boolean",
+            "title": "Level 5 Decision Enabled"
+          },
+          "immutable_snapshot_contract_validated": {
+            "type": "boolean",
+            "title": "Immutable Snapshot Contract Validated"
+          },
+          "durable_bounded_queue_ready": {
+            "type": "boolean",
+            "title": "Durable Bounded Queue Ready"
+          },
+          "explainer_artifacts_verified": {
+            "type": "boolean",
+            "title": "Explainer Artifacts Verified"
+          },
+          "dependent_feature_recompute_validated": {
+            "type": "boolean",
+            "title": "Dependent Feature Recompute Validated"
+          },
+          "fidelity_thresholds_validated": {
+            "type": "boolean",
+            "title": "Fidelity Thresholds Validated"
+          },
+          "stability_thresholds_validated": {
+            "type": "boolean",
+            "title": "Stability Thresholds Validated"
+          },
+          "timeout_recovery_validated": {
+            "type": "boolean",
+            "title": "Timeout Recovery Validated"
+          },
+          "ingestion_isolation_verified": {
+            "type": "boolean",
+            "title": "Ingestion Isolation Verified"
+          },
+          "human_approved": {
+            "type": "boolean",
+            "title": "Human Approved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level_5_decision_enabled",
+          "immutable_snapshot_contract_validated",
+          "durable_bounded_queue_ready",
+          "explainer_artifacts_verified",
+          "dependent_feature_recompute_validated",
+          "fidelity_thresholds_validated",
+          "stability_thresholds_validated",
+          "timeout_recovery_validated",
+          "ingestion_isolation_verified",
+          "human_approved"
+        ],
+        "title": "ExplanationGates"
+      },
+      "ExplanationReadinessResponse": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 6,
+            "title": "Level"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "explainability-readiness/1.0",
+            "title": "Contract Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "blocked_level_5",
+              "infrastructure_not_configured",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "explanation_enabled": {
+            "type": "boolean",
+            "title": "Explanation Enabled"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/ExplanationUpstream"
+          },
+          "gates": {
+            "$ref": "#/components/schemas/ExplanationGates"
+          },
+          "explainers": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainerStatus"
+            },
+            "type": "array",
+            "title": "Explainers"
+          },
+          "explanation_fields": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationField"
+            },
+            "type": "array",
+            "title": "Explanation Fields"
+          },
+          "job_states": {
+            "items": {
+              "$ref": "#/components/schemas/JobState"
+            },
+            "type": "array",
+            "title": "Job States"
+          },
+          "robustness_dimensions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "drift",
+                "uncertainty",
+                "minority_class_error",
+                "low_confidence",
+                "explanation_stability"
+              ]
+            },
+            "type": "array",
+            "title": "Robustness Dimensions"
+          },
+          "safety_invariants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Invariants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "contract_version",
+          "status",
+          "reason",
+          "explanation_enabled",
+          "upstream",
+          "gates",
+          "explainers",
+          "explanation_fields",
+          "job_states",
+          "robustness_dimensions",
+          "safety_invariants"
+        ],
+        "title": "ExplanationReadinessResponse"
+      },
+      "ExplanationUpstream": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 5,
+            "title": "Level"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "decision_enabled": {
+            "type": "boolean",
+            "title": "Decision Enabled"
+          },
+          "contract_version": {
+            "type": "string",
+            "title": "Contract Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "status",
+          "decision_enabled",
+          "contract_version"
+        ],
+        "title": "ExplanationUpstream"
+      },
+      "FeatureValidationRequest": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "enum": [
+              "neutral_live",
+              "benchmark_compat"
+            ],
+            "title": "Contract Id",
+            "default": "neutral_live"
+          },
+          "record": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Record",
+            "description": "Normalized Level 2 flow fields."
+          }
+        },
+        "type": "object",
+        "required": [
+          "record"
+        ],
+        "title": "FeatureValidationRequest"
+      },
+      "FlowIn": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 4,
+            "title": "Event Id"
+          },
+          "sensor_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Sensor Id"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "flow_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flow Id"
+          },
+          "src_ip": {
+            "type": "string",
+            "title": "Src Ip"
+          },
+          "dst_ip": {
+            "type": "string",
+            "title": "Dst Ip"
+          },
+          "src_port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Src Port"
+          },
+          "dst_port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Dst Port"
+          },
+          "protocol": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 2,
+            "title": "Protocol"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "bytes_orig": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bytes Orig"
+          },
+          "bytes_resp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bytes Resp"
+          },
+          "pkts_orig": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pkts Orig"
+          },
+          "pkts_resp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pkts Resp"
+          },
+          "service": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "sensor",
+              "pcap",
+              "fixture"
+            ],
+            "title": "Origin"
+          },
+          "raw_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Hash"
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version",
+            "default": "1.0"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "sensor_id",
+          "ts",
+          "src_ip",
+          "dst_ip",
+          "src_port",
+          "dst_port",
+          "protocol",
+          "origin"
+        ],
+        "title": "FlowIn"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HardwareChecklistRequest": {
+        "properties": {
+          "span_port_confirmed": {
+            "type": "boolean",
+            "title": "Span Port Confirmed",
+            "default": false
+          },
+          "span_direction_verified": {
+            "type": "boolean",
+            "title": "Span Direction Verified",
+            "default": false
+          },
+          "traffic_visible_on_sensor": {
+            "type": "boolean",
+            "title": "Traffic Visible On Sensor",
+            "default": false
+          },
+          "utc_clock_synced": {
+            "type": "boolean",
+            "title": "Utc Clock Synced",
+            "default": false
+          },
+          "isolation_verified": {
+            "type": "boolean",
+            "title": "Isolation Verified",
+            "default": false
+          },
+          "verification_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Date"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "HardwareChecklistRequest",
+        "description": "Human-submitted hardware evidence checklist."
+      },
+      "HeartbeatRequest": {
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "default": "unknown"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sensor_id"
+        ],
+        "title": "HeartbeatRequest"
+      },
+      "JobState": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "timed_out",
+              "cancelled"
+            ],
+            "title": "Value"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "description"
+        ],
+        "title": "JobState"
+      },
+      "LabScenarioRequest": {
+        "properties": {
+          "scenario": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Scenario"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario"
+        ],
+        "title": "LabScenarioRequest",
+        "description": "Wraps a lab scenario definition for validation."
+      },
+      "LabelIn": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "true_positive",
+              "false_positive",
+              "insufficient_evidence"
+            ],
+            "title": "Label"
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Reviewer"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 5,
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "reviewer",
+          "notes"
+        ],
+        "title": "LabelIn"
+      },
+      "LiveCaptureRequest": {
+        "properties": {
+          "interface_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interface Id"
+          },
+          "max_samples": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Samples",
+            "default": 20
+          },
+          "auto_ingest": {
+            "type": "boolean",
+            "title": "Auto Ingest",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "LiveCaptureRequest"
+      },
+      "PcapAnalyzeRequest": {
+        "properties": {
+          "pcap_path": {
+            "type": "string",
+            "title": "Pcap Path",
+            "description": "Absolute Windows path to the PCAP file."
+          },
+          "run_zeek": {
+            "type": "boolean",
+            "title": "Run Zeek",
+            "default": true
+          },
+          "run_suricata": {
+            "type": "boolean",
+            "title": "Run Suricata",
+            "default": true
+          },
+          "sensor_id_zeek": {
+            "type": "string",
+            "title": "Sensor Id Zeek",
+            "default": "zeek-wsl-01"
+          },
+          "sensor_id_suricata": {
+            "type": "string",
+            "title": "Sensor Id Suricata",
+            "default": "suricata-wsl-01"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "pcap",
+              "sensor"
+            ],
+            "title": "Origin",
+            "default": "pcap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pcap_path"
+        ],
+        "title": "PcapAnalyzeRequest"
+      },
+      "PcapIngestRequest": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id",
+            "default": "SRC-PCAP-001"
+          },
+          "flows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Flows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flows"
+        ],
+        "title": "PcapIngestRequest"
+      },
+      "PcapProvenanceRequest": {
+        "properties": {
+          "record": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Record"
+          },
+          "verify_file": {
+            "type": "boolean",
+            "title": "Verify File",
+            "description": "If true, attempts SHA-256 file verification (requires XHNIDS_PCAP_DIR)",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "record"
+        ],
+        "title": "PcapProvenanceRequest",
+        "description": "Wraps a PCAP provenance record for validation."
+      },
+      "PcapUploadRequest": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "file_base64": {
+            "type": "string",
+            "title": "File Base64"
+          },
+          "auto_ingest": {
+            "type": "boolean",
+            "title": "Auto Ingest",
+            "default": false
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id",
+            "default": "SRC-PCAP-001"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "file_base64"
+        ],
+        "title": "PcapUploadRequest"
+      },
+      "PipelineLink": {
+        "properties": {
+          "from_level": {
+            "type": "integer",
+            "title": "From Level"
+          },
+          "to_level": {
+            "type": "integer",
+            "title": "To Level"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "blocked"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_level",
+          "to_level",
+          "ready",
+          "status"
+        ],
+        "title": "PipelineLink"
+      },
+      "PipelineReadinessResponse": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "const": "pipeline-readiness/1.0",
+            "title": "Contract Version"
+          },
+          "overall_status": {
+            "type": "string",
+            "title": "Overall Status"
+          },
+          "fully_operational": {
+            "type": "boolean",
+            "title": "Fully Operational"
+          },
+          "active_through_level": {
+            "type": "integer",
+            "title": "Active Through Level"
+          },
+          "levels_operational": {
+            "type": "integer",
+            "title": "Levels Operational"
+          },
+          "levels_total": {
+            "type": "integer",
+            "const": 6,
+            "title": "Levels Total"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/PipelineStage"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/PipelineLink"
+            },
+            "type": "array",
+            "title": "Links"
+          },
+          "safety_summary": {
+            "type": "string",
+            "title": "Safety Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_version",
+          "overall_status",
+          "fully_operational",
+          "active_through_level",
+          "levels_operational",
+          "levels_total",
+          "stages",
+          "links",
+          "safety_summary"
+        ],
+        "title": "PipelineReadinessResponse"
+      },
+      "PipelineStage": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "stage_id": {
+            "type": "string",
+            "enum": [
+              "source",
+              "collection",
+              "features",
+              "detection",
+              "decision",
+              "explanation"
+            ],
+            "title": "Stage Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "operational": {
+            "type": "boolean",
+            "title": "Operational"
+          },
+          "downstream_ready": {
+            "type": "boolean",
+            "title": "Downstream Ready"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blockers"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "stage_id",
+          "title",
+          "status",
+          "operational",
+          "downstream_ready",
+          "reason",
+          "blockers",
+          "metrics"
+        ],
+        "title": "PipelineStage"
+      },
+      "PlatformReadinessResponse": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 8,
+            "title": "Level"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "platform-integration/1.0",
+            "title": "Contract Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "software_boundary_ready_production_gated",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "software_boundary_ready": {
+            "type": "boolean",
+            "title": "Software Boundary Ready"
+          },
+          "fully_enabled": {
+            "type": "boolean",
+            "title": "Fully Enabled"
+          },
+          "gates": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Gates"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/PlatformSummary"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/PlatformUpstream"
+          },
+          "delivery_states": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "delivering",
+                "delivered",
+                "retrying",
+                "failed",
+                "dead_letter"
+              ]
+            },
+            "type": "array",
+            "title": "Delivery States"
+          },
+          "budgets": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Budgets"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "safety_invariants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Invariants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "contract_version",
+          "status",
+          "reason",
+          "software_boundary_ready",
+          "fully_enabled",
+          "gates",
+          "summary",
+          "upstream",
+          "delivery_states",
+          "budgets",
+          "capabilities",
+          "safety_invariants"
+        ],
+        "title": "PlatformReadinessResponse"
+      },
+      "PlatformSummary": {
+        "properties": {
+          "passed_gates": {
+            "type": "integer",
+            "title": "Passed Gates"
+          },
+          "total_gates": {
+            "type": "integer",
+            "title": "Total Gates"
+          },
+          "database_backend": {
+            "type": "string",
+            "enum": [
+              "sqlite",
+              "postgresql"
+            ],
+            "title": "Database Backend"
+          },
+          "delivery_states": {
+            "type": "integer",
+            "title": "Delivery States"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed_gates",
+          "total_gates",
+          "database_backend",
+          "delivery_states"
+        ],
+        "title": "PlatformSummary"
+      },
+      "PlatformUpstream": {
+        "properties": {
+          "level_7_status": {
+            "type": "string",
+            "title": "Level 7 Status"
+          },
+          "level_7_core_enabled": {
+            "type": "boolean",
+            "title": "Level 7 Core Enabled"
+          },
+          "level_7_fully_enabled": {
+            "type": "boolean",
+            "title": "Level 7 Fully Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level_7_status",
+          "level_7_core_enabled",
+          "level_7_fully_enabled"
+        ],
+        "title": "PlatformUpstream"
+      },
+      "PreviewDelivery": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "const": "preview",
+            "title": "State"
+          },
+          "attempts": {
+            "type": "integer",
+            "const": 0,
+            "title": "Attempts"
+          },
+          "delivered_at": {
+            "type": "null",
+            "title": "Delivered At"
+          },
+          "last_error": {
+            "type": "null",
+            "title": "Last Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "attempts",
+          "delivered_at",
+          "last_error"
+        ],
+        "title": "PreviewDelivery"
+      },
+      "QueueReplayRequest": {
+        "properties": {
+          "queue_name": {
+            "type": "string",
+            "pattern": "^(zeek_flows|suricata_alerts)$",
+            "title": "Queue Name"
+          },
+          "batch_size": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Batch Size",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "required": [
+          "queue_name"
+        ],
+        "title": "QueueReplayRequest"
+      },
+      "ResearchReadinessResponse": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "const": 9,
+            "title": "Level"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "research-governance/1.0",
+            "title": "Contract Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "governance_foundation_ready_artifacts_blocked",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "governance_foundation_ready": {
+            "type": "boolean",
+            "title": "Governance Foundation Ready"
+          },
+          "fully_enabled": {
+            "type": "boolean",
+            "title": "Fully Enabled"
+          },
+          "gates": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Gates"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ResearchSummary"
+          },
+          "lifecycle": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lifecycle"
+          },
+          "required_artifacts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Artifacts"
+          },
+          "safety_invariants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Invariants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "contract_version",
+          "status",
+          "reason",
+          "governance_foundation_ready",
+          "fully_enabled",
+          "gates",
+          "summary",
+          "lifecycle",
+          "required_artifacts",
+          "safety_invariants"
+        ],
+        "title": "ResearchReadinessResponse"
+      },
+      "ResearchSummary": {
+        "properties": {
+          "passed_gates": {
+            "type": "integer",
+            "title": "Passed Gates"
+          },
+          "total_gates": {
+            "type": "integer",
+            "title": "Total Gates"
+          },
+          "reviewed_labels": {
+            "type": "integer",
+            "title": "Reviewed Labels"
+          },
+          "dataset_approved_labels": {
+            "type": "integer",
+            "title": "Dataset Approved Labels"
+          },
+          "registered_research_runs": {
+            "type": "integer",
+            "title": "Registered Research Runs"
+          },
+          "approved_model_bundles": {
+            "type": "integer",
+            "title": "Approved Model Bundles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed_gates",
+          "total_gates",
+          "reviewed_labels",
+          "dataset_approved_labels",
+          "registered_research_runs",
+          "approved_model_bundles"
+        ],
+        "title": "ResearchSummary"
+      },
+      "SensorRegisterRequest": {
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 3,
+            "title": "Sensor Id"
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^(zeek|suricata|nfstream|host)$",
+            "title": "Kind",
+            "default": "zeek"
+          },
+          "api_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key",
+            "description": "Optional: supply your own key (min 32 chars)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "sensor_id"
+        ],
+        "title": "SensorRegisterRequest"
+      },
+      "SensorRotateRequest": {
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sensor_id"
+        ],
+        "title": "SensorRotateRequest"
+      },
+      "SnapshotContractInfo": {
+        "properties": {
+          "contract_version": {
+            "type": "string",
+            "const": "decision-snapshot/1.0",
+            "title": "Contract Version"
+          },
+          "storage_ready": {
+            "type": "boolean",
+            "title": "Storage Ready"
+          },
+          "append_only": {
+            "type": "boolean",
+            "title": "Append Only"
+          },
+          "content_addressed": {
+            "type": "boolean",
+            "title": "Content Addressed"
+          },
+          "write_mode": {
+            "type": "string",
+            "const": "approved_pipeline_only",
+            "title": "Write Mode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_version",
+          "storage_ready",
+          "append_only",
+          "content_addressed",
+          "write_mode"
+        ],
+        "title": "SnapshotContractInfo"
+      },
+      "SourceManifestRequest": {
+        "properties": {
+          "manifest": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Manifest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "manifest"
+        ],
+        "title": "SourceManifestRequest",
+        "description": "Wraps a source manifest dict for validation."
+      },
+      "SuricataSubmitRequest": {
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Events"
+          },
+          "nonce": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 32,
+            "pattern": "^[A-Za-z0-9._~-]+$",
+            "title": "Nonce"
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "^sensor$",
+            "title": "Origin",
+            "default": "sensor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "events",
+          "nonce"
+        ],
+        "title": "SuricataSubmitRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WazuhAlertPreview": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "xhnids-wazuh-alert/1.0",
+            "title": "Schema Version"
+          },
+          "integration": {
+            "type": "string",
+            "const": "wazuh",
+            "title": "Integration"
+          },
+          "event": {
+            "$ref": "#/components/schemas/WazuhEvent"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/PreviewDelivery"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schema_version",
+          "integration",
+          "event",
+          "delivery"
+        ],
+        "title": "WazuhAlertPreview"
+      },
+      "WazuhEvent": {
+        "properties": {
+          "alert_id": {
+            "type": "string",
+            "title": "Alert Id"
+          },
+          "event_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Event Time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          },
+          "flow_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flow Id"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "signature_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signature Id"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "raw_hash": {
+            "type": "string",
+            "title": "Raw Hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_id",
+          "event_time",
+          "created_at",
+          "sensor_id",
+          "flow_id",
+          "source_type",
+          "title",
+          "severity",
+          "status",
+          "origin",
+          "signature_id",
+          "model_version",
+          "raw_hash"
+        ],
+        "title": "WazuhEvent"
+      },
+      "ZeekSubmitRequest": {
+        "properties": {
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Records"
+          },
+          "nonce": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 32,
+            "pattern": "^[A-Za-z0-9._~-]+$",
+            "title": "Nonce"
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "^sensor$",
+            "title": "Origin",
+            "default": "sensor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "records",
+          "nonce"
+        ],
+        "title": "ZeekSubmitRequest"
+      }
+    }
+  }
+}

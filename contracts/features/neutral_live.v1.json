@@ -1,0 +1,28 @@
+{
+  "contract_id": "neutral_live",
+  "version": "1.0.0",
+  "mode": "neutral_live",
+  "status": "ready",
+  "model_compatible": false,
+  "source_schema_version": "1.0",
+  "description": "Deterministic operational features computed only from normalized Level 2 flows. These values are observability evidence and must never be sent to the benchmark model.",
+  "required_inputs": [
+    {"name": "protocol", "type": "string", "nullable": false, "unit": null},
+    {"name": "duration_s", "type": "number", "nullable": false, "minimum": 0, "unit": "seconds"},
+    {"name": "bytes_orig", "type": "integer", "nullable": false, "minimum": 0, "unit": "bytes"},
+    {"name": "bytes_resp", "type": "integer", "nullable": false, "minimum": 0, "unit": "bytes"},
+    {"name": "pkts_orig", "type": "integer", "nullable": false, "minimum": 0, "unit": "packets"},
+    {"name": "pkts_resp", "type": "integer", "nullable": false, "minimum": 0, "unit": "packets"}
+  ],
+  "features": [
+    {"name": "protocol_normalized", "type": "string", "unit": null, "dependencies": ["protocol"], "formula": "lowercase(trim(protocol))"},
+    {"name": "total_bytes", "type": "number", "unit": "bytes", "dependencies": ["bytes_orig", "bytes_resp"], "formula": "bytes_orig + bytes_resp"},
+    {"name": "total_packets", "type": "number", "unit": "packets", "dependencies": ["pkts_orig", "pkts_resp"], "formula": "pkts_orig + pkts_resp"},
+    {"name": "orig_bytes_per_packet", "type": "number", "unit": "bytes/packet", "dependencies": ["bytes_orig", "pkts_orig"], "formula": "bytes_orig / pkts_orig; 0 only when both inputs are 0"},
+    {"name": "resp_bytes_per_packet", "type": "number", "unit": "bytes/packet", "dependencies": ["bytes_resp", "pkts_resp"], "formula": "bytes_resp / pkts_resp; 0 only when both inputs are 0"},
+    {"name": "byte_asymmetry", "type": "number", "unit": "ratio", "dependencies": ["bytes_orig", "bytes_resp"], "formula": "abs(bytes_orig - bytes_resp) / (bytes_orig + bytes_resp); 0 when total is 0"},
+    {"name": "packet_asymmetry", "type": "number", "unit": "ratio", "dependencies": ["pkts_orig", "pkts_resp"], "formula": "abs(pkts_orig - pkts_resp) / (pkts_orig + pkts_resp); 0 when total is 0"},
+    {"name": "bytes_per_second", "type": "number", "unit": "bytes/second", "dependencies": ["duration_s", "bytes_orig", "bytes_resp"], "formula": "total_bytes / duration_s; 0 only when duration and total_bytes are both 0"}
+  ],
+  "blockers": []
+}

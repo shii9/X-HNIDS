@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph SOURCES["Network inputs"]
+    direction LR
+    A["Live mirrored network"]
+    B["Labeled PCAP replay"]
+    C["Isolated simulation lab"]
+  end
+  subgraph SENSORS["Independent sensors"]
+    direction LR
+    D["Zeek / NFStream"]
+    E["Suricata EVE"]
+  end
+  A & B & C --> D
+  A & B & C --> E
+  D --> F["Normalize flow; preserve sensor and origin"]
+  F --> G{"Approved model + feature parity?"}
+  G -->|"yes"| H["Frozen 3-branch inference"]
+  H --> I["Frozen CatBoost + calibrated probability"]
+  I --> J["Known / suspicious / abstain"]
+  G -->|"no"| M["Store telemetry + explicit degraded ML state"]
+  E --> K["Independent signature evidence"]
+  J --> L["Correlation with source and timeline"]
+  K --> L
+  M --> L
+  L --> N["Audit-ready alert and evidence record"]
+  N --> O["SOC dashboard + case investigation"]
+  N --> P["Async SHAP / LIME when ML score available"]
+  N --> Q["SIEM export + report"]
+  O -. "human-validated labels" .-> R["Quarantined future training pool"]
+  R -. "not part of live inference" .-> S["Independent offline evaluation and approval"]
+  classDef source fill:#e6f1fc,stroke:#377c9d,color:#18384f
+  classDef model fill:#e9f4ea,stroke:#3a8c50,color:#1f4326
+  classDef alarm fill:#fff2dc,stroke:#c28a36,color:#513511
+  class A,B,C,D,E,F source
+  class G,H,I,J,M model
+  class K,L,N,O,P,Q,R,S alarm

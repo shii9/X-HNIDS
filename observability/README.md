@@ -1,0 +1,3 @@
+# Observability roadmap
+
+Metrics to instrument in P2+: `flows_received_total{sensor,origin}`, `flow_parse_errors_total`, `sensor_packets_dropped_total`, `sensor_last_event_age_seconds`, `feature_contract_rejections_total{version}`, `model_inference_latency_seconds{model}`, `alerts_generated_total{source,severity}`, `signature_ingest_dedup_total`, `alert_delivery_latency_seconds`, `review_queue_size`, `xai_job_latency_seconds`, `xai_failure_total`, and `api_http_requests_total`. Export through Prometheus-compatible tooling only after service authentication and observability topology are designed.

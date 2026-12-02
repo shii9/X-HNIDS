@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://x-hnids.local/contracts/research_run.schema.json",
+  "title": "X-HNIDS Reproducible Research Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id", "contract_version", "dataset", "split_policy", "code_sha256",
+    "config_sha256", "seed", "feature_contract_sha256", "metrics",
+    "evaluation", "approval", "rollback"
+  ],
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,99}$"},
+    "contract_version": {"const": "research-run/1.0"},
+    "dataset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "snapshot_id", "manifest_sha256", "license", "lineage_ref"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "snapshot_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "license": {"type": "string", "minLength": 1, "maxLength": 200},
+        "lineage_ref": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "split_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["group_key", "locked_test", "leakage_audit_ref"],
+      "properties": {
+        "group_key": {"type": "string", "minLength": 1, "maxLength": 120},
+        "locked_test": {"const": true},
+        "leakage_audit_ref": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "code_sha256": {"$ref": "#/$defs/sha256"},
+    "config_sha256": {"$ref": "#/$defs/sha256"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "feature_contract_sha256": {"$ref": "#/$defs/sha256"},
+    "metrics": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number"}},
+    "evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["holdout_ref", "slice_report_ref", "calibration_ref", "error_analysis_ref"],
+      "properties": {
+        "holdout_ref": {"type": "string", "minLength": 1},
+        "slice_report_ref": {"type": "string", "minLength": 1},
+        "calibration_ref": {"type": "string", "minLength": 1},
+        "error_analysis_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "approved_by", "security_review_ref"],
+      "properties": {
+        "status": {"enum": ["candidate", "evaluated", "approved", "shadow", "active", "retired", "rejected"]},
+        "approved_by": {"type": ["string", "null"], "maxLength": 120},
+        "security_review_ref": {"type": ["string", "null"], "maxLength": 500}
+      }
+    },
+    "rollback": {
+      "type": "object", "additionalProperties": false,
+      "required": ["previous_bundle_id", "procedure_ref", "drill_evidence_ref"],
+      "properties": {
+        "previous_bundle_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "procedure_ref": {"type": "string", "minLength": 1, "maxLength": 500},
+        "drill_evidence_ref": {"type": ["string", "null"], "maxLength": 500}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,95 @@
+# X-HNIDS Sample Source Manifests
+# These are example manifests for the three source types.
+# Copy and modify for your actual data sources.
+
+# -------------------------------------------------------------------------
+# Example 1: Live SPAN source
+# -------------------------------------------------------------------------
+span_source: &span_example
+  source_id: SRC-SPAN-001
+  source_type: live_span
+  name: Campus Core Switch SPAN Port
+  description: Mirror port on the core switch capturing inter-VLAN traffic
+  owner: network-security-team
+  authorization:
+    authorized_by: ciso-office
+    authorized_date: "2026-10-01"
+    scope: research
+    notes: Authorized for X-HNIDS research project only
+  created_utc: "2026-10-01T00:00:00Z"
+  schema_version: "1.0"
+  clock:
+    source_timezone: UTC
+    ntp_synced: true
+    max_drift_ms: 5
+  retention:
+    retention_days: 90
+    deletion_policy: archive_then_purge
+  span_metadata:
+    interface: eth1
+    switch_port: Gi0/1
+    vlan_ids: [10, 20, 30]
+    hardware_verified: false
+    # Fill these AFTER physical verification:
+    # verification_date: "2026-10-15"
+    # verification_notes: "Verified bidirectional traffic on port Gi0/1"
+
+# -------------------------------------------------------------------------
+# Example 2: PCAP file source
+# -------------------------------------------------------------------------
+pcap_source: &pcap_example
+  source_id: SRC-PCAP-001
+  source_type: pcap_file
+  name: UNSW-NB15 Training Capture Subset
+  description: Official UNSW-NB15 PCAP subset for model training validation
+  owner: ml-researcher
+  authorization:
+    authorized_by: research-supervisor
+    authorized_date: "2026-09-15"
+    scope: research
+    notes: Downloaded from official UNSW repository
+  created_utc: "2026-09-15T12:00:00Z"
+  schema_version: "1.0"
+  pcap_metadata:
+    filename: unsw_nb15_sample.pcap
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"  # Replace with actual hash
+    file_size_bytes: 1048576  # Replace with actual size
+    labeled: true
+    label_source: UNSW-NB15 ground truth CSV
+    dataset_name: UNSW-NB15
+
+# -------------------------------------------------------------------------
+# Example 3: Lab fixture source
+# -------------------------------------------------------------------------
+lab_source: &lab_example
+  source_id: SRC-LAB-001
+  source_type: lab_fixture
+  name: Isolated Reconnaissance Scenario
+  description: Bounded nmap-style scan against isolated lab VM
+  owner: lab-operator
+  authorization:
+    authorized_by: research-supervisor
+    authorized_date: "2026-10-10"
+    scope: development
+  created_utc: "2026-10-10T08:00:00Z"
+  schema_version: "1.0"
+  lab_metadata:
+    scenario_id: LAB-REC-01
+    network_isolation: isolated_only
+    allowed_targets:
+      - "192.168.56.10"
+      - "192.168.56.20"
+    ground_truth_source: lab_controller_and_flow_logs
+
+# =========================================================================
+# HOW TO USE
+# =========================================================================
+# 1. Copy the relevant section above
+# 2. Fill in your actual values (especially sha256 for PCAP files)
+# 3. Submit via the API:
+#
+#    curl -X POST http://localhost:8000/api/v1/sources/manifests \
+#      -H "Content-Type: application/json" \
+#      -d '{"manifest": { ... your manifest JSON ... }}'
+#
+# 4. The API will validate and either register (201) or reject (422)

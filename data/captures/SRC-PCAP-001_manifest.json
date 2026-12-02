@@ -1,0 +1,21 @@
+{
+  "source_id": "SRC-PCAP-001",
+  "source_type": "pcap_file",
+  "name": "Authorized HTTP & DNS Network Capture",
+  "owner": "soc-research-team",
+  "authorization": {
+    "authorized_by": "sec-director-a",
+    "authorized_date": "2026-10-27",
+    "scope": "research"
+  },
+  "created_utc": "2026-10-27T00:00:00Z",
+  "schema_version": "1.0",
+  "pcap_metadata": {
+    "filename": "authorized_http_dns_sample.pcap",
+    "sha256": "d088b531ae5153ecb3fac6e087d851b48b1b26f9b819389727f20ad031b3a63f",
+    "file_size_bytes": 812,
+    "labeled": true,
+    "label_source": "Authorized Lab Client 192.168.1.105",
+    "dataset_name": "X-HNIDS Baseline Capture"
+  }
+}

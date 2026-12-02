@@ -1,0 +1,25 @@
+digraph TRAIN {
+ graph [fontname="DejaVu Sans",fontsize=21,label="X-HNIDS | Original Research Workflow (Offline Only)",labelloc=t,pad="0.3",bgcolor="#FFFFFF",ranksep="0.3",nodesep="0.45",splines=ortho];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",penwidth=1.3,margin="0.17,0.11",color="#38779F",fontcolor="#17354C",fillcolor="#EAF4FC"];
+ edge [color="#416F90",arrowsize=0.7,penwidth=1.4];
+ a [label="UNSW-NB15 official training/development + locked test isolated"];
+ b [label="Record integrity + deterministic 13-flow feature engineering"];
+ c [label="Nested duplicate/group-aware training folds"];
+ d [label="Fold-local preprocessing + stable ANOVA / MI / RF / XGB-SHAP selection"];
+ subgraph cluster_ensemble {label="THREE COMPLEMENTARY BRANCHES";fontname="DejaVu Sans";fontsize=14;style="rounded,filled";color="#A6C7AC";fillcolor="#F3FAF4";
+ g [label="B1 · DT + Isolation Forest\nBinary evidence",fillcolor="#FFF2DD",color="#C18D3C"];
+ h [label="B2 · XGBoost + Random Forest + ExtraTrees\n10-class probabilities",fillcolor="#E3F1F9"];
+ i [label="B3 · ResMLP + TabNet\n10-class probabilities",fillcolor="#F0E9FA",color="#9175B7"];
+ {rank=same;g;h;i;}
+ }
+ e [label="GROUP-SAFE OOF meta-features (TRAINING ONLY)",fillcolor="#EAEFFB",color="#697BC1"];
+ f [label="CatBoost stacked fusion → held-out-development probability calibration"];
+ j [label="Freeze preprocessing, feature order, branch models, stack, class map"];
+ k [label="LOCKED TEST evaluation; no model changes from locked-test feedback",fillcolor="#FFF0E8",color="#BF765C"];
+ l [label="Ablation, confusion, performance + XAI / robustness validation"];
+ m [label="Versioned model bundle + research report",fillcolor="#E3F3E8",color="#4D8F63"];
+ a->b->c->d;
+ d->g;d->h;d->i;
+ g->e;h->e;i->e;
+ e->f->j->k->l->m;
+}

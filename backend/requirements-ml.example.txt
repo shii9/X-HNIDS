@@ -1,0 +1,13 @@
+# OPTIONAL ML runtime; pin EXACT versions to match the supplied trained artifacts.
+# DO NOT blindly install all latest packages; loading incompatible/untrusted pickle is unsafe.
+# scikit-learn==<training-version>
+# xgboost==<training-version>
+# catboost==<training-version>
+# torch==<training-version>
+# pytorch-tabnet==<training-version>
+# shap==<validated-version>
+# lime==<validated-version>
+# joblib==<training-version>
+# pandas==<compatible-version>
+# numpy==<compatible-version>
+# mlflow==<approved-version>

@@ -1,0 +1,395 @@
+{
+  "contract_id": "benchmark_compat",
+  "version": "1.0.0",
+  "mode": "benchmark_compat",
+  "status": "ready",
+  "model_compatible": true,
+  "source_schema_version": "1.0",
+  "description": "Authoritative UNSW-NB15 benchmark pipeline feature contract matching Q1-NIDS-final-methodology-v6.",
+  "required_inputs": [
+    {
+      "name": "bytes_per_pkt",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bytes/packet"
+    },
+    {
+      "name": "ct_dst_ltm",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_dst_sport_ltm",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_dst_src_ltm",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_src_dport_ltm",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_src_ltm",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_srv_dst",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_srv_src",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "ct_state_ttl",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "dbytes",
+      "type": "integer",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bytes"
+    },
+    {
+      "name": "dload",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bits/second"
+    },
+    {
+      "name": "dmean",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "dst_bytes_per_pkt",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bytes/packet"
+    },
+    {
+      "name": "dttl",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "proto",
+      "type": "string",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "name": "rate",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "sbytes",
+      "type": "integer",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bytes"
+    },
+    {
+      "name": "service",
+      "type": "string",
+      "nullable": false,
+      "unit": null
+    },
+    {
+      "name": "sload",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bits/second"
+    },
+    {
+      "name": "smean",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    },
+    {
+      "name": "src_bytes_per_pkt",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": "bytes/packet"
+    },
+    {
+      "name": "sttl",
+      "type": "number",
+      "nullable": false,
+      "minimum": 0,
+      "unit": null
+    }
+  ],
+  "features": [
+    {
+      "name": "service",
+      "type": "string",
+      "unit": null,
+      "dependencies": [
+        "service"
+      ],
+      "formula": "lowercase(trim(service))"
+    },
+    {
+      "name": "ct_srv_dst",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_srv_dst"
+      ],
+      "formula": "ct_srv_dst"
+    },
+    {
+      "name": "ct_dst_src_ltm",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_dst_src_ltm"
+      ],
+      "formula": "ct_dst_src_ltm"
+    },
+    {
+      "name": "bytes_per_pkt",
+      "type": "number",
+      "unit": "bytes/packet",
+      "dependencies": [
+        "bytes_per_pkt"
+      ],
+      "formula": "bytes_per_pkt"
+    },
+    {
+      "name": "sttl",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "sttl"
+      ],
+      "formula": "sttl"
+    },
+    {
+      "name": "ct_dst_sport_ltm",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_dst_sport_ltm"
+      ],
+      "formula": "ct_dst_sport_ltm"
+    },
+    {
+      "name": "ct_srv_src",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_srv_src"
+      ],
+      "formula": "ct_srv_src"
+    },
+    {
+      "name": "sbytes",
+      "type": "number",
+      "unit": "bytes",
+      "dependencies": [
+        "sbytes"
+      ],
+      "formula": "sbytes"
+    },
+    {
+      "name": "ct_src_dport_ltm",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_src_dport_ltm"
+      ],
+      "formula": "ct_src_dport_ltm"
+    },
+    {
+      "name": "src_bytes_per_pkt",
+      "type": "number",
+      "unit": "bytes/packet",
+      "dependencies": [
+        "src_bytes_per_pkt"
+      ],
+      "formula": "src_bytes_per_pkt"
+    },
+    {
+      "name": "total_bytes",
+      "type": "number",
+      "unit": "bytes",
+      "dependencies": [
+        "sbytes",
+        "dbytes"
+      ],
+      "formula": "sbytes + dbytes"
+    },
+    {
+      "name": "smean",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "smean"
+      ],
+      "formula": "smean"
+    },
+    {
+      "name": "proto",
+      "type": "string",
+      "unit": null,
+      "dependencies": [
+        "proto"
+      ],
+      "formula": "lowercase(trim(proto))"
+    },
+    {
+      "name": "ttl_diff",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "sttl",
+        "dttl"
+      ],
+      "formula": "abs(sttl - dttl)"
+    },
+    {
+      "name": "bytes_ratio",
+      "type": "number",
+      "unit": "ratio",
+      "dependencies": [
+        "sbytes",
+        "dbytes"
+      ],
+      "formula": "sbytes / (dbytes + 1e-6)"
+    },
+    {
+      "name": "dst_bytes_per_pkt",
+      "type": "number",
+      "unit": "bytes/packet",
+      "dependencies": [
+        "dst_bytes_per_pkt"
+      ],
+      "formula": "dst_bytes_per_pkt"
+    },
+    {
+      "name": "ct_dst_ltm",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_dst_ltm"
+      ],
+      "formula": "ct_dst_ltm"
+    },
+    {
+      "name": "ct_state_ttl",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_state_ttl"
+      ],
+      "formula": "ct_state_ttl"
+    },
+    {
+      "name": "sload",
+      "type": "number",
+      "unit": "bits/second",
+      "dependencies": [
+        "sload"
+      ],
+      "formula": "sload"
+    },
+    {
+      "name": "rate",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "rate"
+      ],
+      "formula": "rate"
+    },
+    {
+      "name": "dmean",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "dmean"
+      ],
+      "formula": "dmean"
+    },
+    {
+      "name": "dload",
+      "type": "number",
+      "unit": "bits/second",
+      "dependencies": [
+        "dload"
+      ],
+      "formula": "dload"
+    },
+    {
+      "name": "ct_src_ltm",
+      "type": "number",
+      "unit": null,
+      "dependencies": [
+        "ct_src_ltm"
+      ],
+      "formula": "ct_src_ltm"
+    },
+    {
+      "name": "dbytes",
+      "type": "number",
+      "unit": "bytes",
+      "dependencies": [
+        "dbytes"
+      ],
+      "formula": "dbytes"
+    },
+    {
+      "name": "total_load",
+      "type": "number",
+      "unit": "bits/second",
+      "dependencies": [
+        "sload",
+        "dload"
+      ],
+      "formula": "sload + dload"
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "X-HNIDS Lab Scenario Definition",
+  "description": "Command-free lab scenario definition. Scenarios describe WHAT to test, not HOW to execute attacks. No shell commands or public targets allowed.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "name",
+    "network",
+    "allowed_targets",
+    "truth_source",
+    "max_duration_seconds",
+    "schema_version"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^LAB-[A-Z]+-[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "network": {
+      "type": "string",
+      "enum": ["isolated_only", "air_gapped"],
+      "description": "Lab network MUST be isolated"
+    },
+    "allowed_targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Allowed IP addresses or hostnames in the lab"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "blocked_targets": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Explicitly denied targets (public IPs, gateways, DNS servers)"
+    },
+    "truth_source": {
+      "type": "string",
+      "description": "Where ground truth comes from, e.g., lab_controller_and_flow_logs"
+    },
+    "max_duration_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "description": "Safety timeout for the scenario"
+    },
+    "expected_attack_category": {
+      "type": "string",
+      "description": "Expected UNSW-NB15 or custom category, for ground-truth matching"
+    },
+    "requires_approval": {
+      "type": "boolean",
+      "default": true,
+      "description": "Scenarios require explicit approval before execution"
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    }
+  },
+  "additionalProperties": false
+}

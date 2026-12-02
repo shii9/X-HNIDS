@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: xhnids
+      POSTGRES_USER: xhnids
+      POSTGRES_PASSWORD: xhnids_dev_only
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xhnids -d xhnids"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [internal]
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://xhnids:xhnids_dev_only@db:5432/xhnids
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      XHNIDS_ENV: development
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+  web:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on: [api]
+    networks: [internal]
+volumes:
+  pg_data:
+networks:
+  internal:
+    driver: bridge

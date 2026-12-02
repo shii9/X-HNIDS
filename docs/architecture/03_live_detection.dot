@@ -1,0 +1,29 @@
+digraph LIVE {
+ graph [fontname="DejaVu Sans",fontsize=21,label="X-HNIDS | Live Security Monitoring (Frozen Inference)",labelloc=t,pad="0.3",bgcolor="#FFFFFF",ranksep="0.34",nodesep="0.48",splines=ortho];
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",penwidth=1.3,margin="0.18,0.11",color="#447E9D",fontcolor="#17354C",fillcolor="#EAF3FA"];
+ edge [color="#416F90",arrowsize=0.7,penwidth=1.4];
+ a [label="Live SPAN / labeled PCAP / isolated lab"];
+ b [label="Zeek / NFStream telemetry"];
+ suri [label="Suricata EVE signature evidence",fillcolor="#FFF3DC",color="#BA853A"];
+ c [label="Normalized events + sensor provenance"];
+ d [label="Approved model? Full feature-contract parity?",shape=diamond,fillcolor="#FFF0D8",color="#B78537"];
+ e [label="Frozen DT+IF / XGB+RF+ExtraTrees / ResMLP+TabNet",fillcolor="#E4F4EB",color="#4B8F66"];
+ f [label="Frozen CatBoost → calibration → abstention",fillcolor="#E4F4EB",color="#4B8F66"];
+ g [label="Record flow + degraded ML status (NO guessed score)",fillcolor="#F8E9E8",color="#BE8077"];
+ h [label="Evidence correlation, timestamps and source credibility",fillcolor="#FFF3DC",color="#BA853A"];
+ i [label="Traceable alerts + audit / case queue",fillcolor="#EEEAF7",color="#7E70BA"];
+ j [label="SOC dashboard + investigation"];
+ k [label="Asynchronous SHAP / LIME (only where model ran)"];
+ l [label="SIEM export + operational report"];
+ m [label="Reviewed label → offline QA → candidate model (not auto-train)",fillcolor="#FFF3DC",color="#BA853A"];
+ a->b->c->d;
+ a->suri;
+ d->e [label=" yes "];
+ d->g [label=" no "];
+ e->f->h;
+ g->h;
+ suri->h;
+ h->i;
+ i->j;i->k;i->l;
+ j->m [style=dashed];
+}

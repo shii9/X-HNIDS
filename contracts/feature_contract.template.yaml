@@ -1,0 +1,25 @@
+# TEMPLATE ONLY — must be populated from original training notebook and bundle.
+contract_id: UNSW-NB15-FEATURE-PARITY-PENDING
+status: incomplete_do_not_deploy
+schema_version: '1.0'
+training_dataset: UNSW-NB15
+selected_features_ordered: []  # Actual canonical order, do not guess
+categorical_encodings: {}      # Original fitted encoder and mappings
+preprocessing_artifact_sha256: null
+engineered_feature_definitions: []  # ALL actual 13 exact formulas and dependencies
+features:
+  - name: sbytes
+    illustrative_only: true
+    original_semantics: 'UNVERIFIED: source-to-destination byte measurement'
+    live_source: null
+    direction_rule: null
+    unit: null
+    feature_available_at: flow_complete
+    equivalence_evidence: null
+  - name: ct_srv_dst
+    illustrative_only: true
+    original_semantics: 'UNVERIFIED: historical connection counter requiring state'
+    live_source: null
+    lookback_window: null
+    equivalence_evidence: null
+hard_fail_on_missing_or_mismatch: true

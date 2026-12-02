@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "X-HNIDS Source Manifest",
+  "description": "Describes a data source (live SPAN, PCAP file, or lab fixture) with provenance, authorization, and integrity fields.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "source_type",
+    "name",
+    "owner",
+    "authorization",
+    "created_utc",
+    "schema_version"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9]{2,6}-[0-9]{3,6}$",
+      "description": "Stable unique ID, e.g. SRC-SPAN-001, SRC-PCAP-001, SRC-LAB-001"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["live_span", "pcap_file", "lab_fixture"],
+      "description": "One of three authorized source categories"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person or team responsible for this source"
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["authorized_by", "authorized_date", "scope"],
+      "properties": {
+        "authorized_by": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Name or ID of person who authorized this source"
+        },
+        "authorized_date": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date of authorization"
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["development", "research", "operational"],
+          "description": "Authorized usage scope"
+        },
+        "expiry_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Optional expiry date for the authorization"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp when this manifest was created"
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"],
+      "description": "Manifest schema version"
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "source_timezone": {
+          "type": "string",
+          "description": "IANA timezone or UTC"
+        },
+        "ntp_synced": {
+          "type": "boolean",
+          "description": "Whether the clock source is NTP synchronized"
+        },
+        "max_drift_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum observed clock drift in milliseconds"
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of days to retain this data"
+        },
+        "deletion_policy": {
+          "type": "string",
+          "enum": ["manual", "auto_purge", "archive_then_purge"]
+        }
+      }
+    },
+    "pcap_metadata": {
+      "type": "object",
+      "description": "Required when source_type is pcap_file",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 3
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of the PCAP file"
+        },
+        "file_size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "capture_start_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capture_end_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "packet_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labeled": {
+          "type": "boolean",
+          "description": "Whether this PCAP has ground-truth labels"
+        },
+        "label_source": {
+          "type": "string",
+          "description": "Where the labels come from (e.g., UNSW-NB15 ground truth)"
+        },
+        "dataset_name": {
+          "type": "string",
+          "description": "e.g., UNSW-NB15, CIC-IDS2017"
+        }
+      },
+      "required": ["filename", "sha256", "file_size_bytes"]
+    },
+    "lab_metadata": {
+      "type": "object",
+      "description": "Required when source_type is lab_fixture",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^LAB-[A-Z]+-[0-9]+$",
+          "description": "Reference to lab/scenarios/catalog.yaml"
+        },
+        "network_isolation": {
+          "type": "string",
+          "enum": ["isolated_only", "air_gapped"],
+          "description": "Lab network isolation level"
+        },
+        "allowed_targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "IP or hostname of allowed lab target"
+          },
+          "maxItems": 20
+        },
+        "ground_truth_source": {
+          "type": "string"
+        }
+      },
+      "required": ["scenario_id", "network_isolation", "allowed_targets"]
+    },
+    "span_metadata": {
+      "type": "object",
+      "description": "Required when source_type is live_span",
+      "properties": {
+        "interface": {
+          "type": "string",
+          "description": "Network interface name for mirrored traffic"
+        },
+        "switch_port": {
+          "type": "string"
+        },
+        "vlan_ids": {
+          "type": "array",
+          "items": {"type": "integer"}
+        },
+        "hardware_verified": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether hardware SPAN visibility has been independently verified"
+        },
+        "verification_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verification_notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"source_type": {"const": "pcap_file"}}},
+      "then": {"required": ["pcap_metadata"]}
+    },
+    {
+      "if": {"properties": {"source_type": {"const": "lab_fixture"}}},
+      "then": {"required": ["lab_metadata"]}
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "ts": 1770000000.123, "uid": "Cfixture0123", "id.orig_h": "192.168.56.10", "id.orig_p": 45100,
+  "id.resp_h": "192.168.56.20", "id.resp_p": 443, "proto": "tcp", "service": "ssl",
+  "duration": 0.65, "orig_bytes": 180, "resp_bytes": 560, "orig_pkts": 5, "resp_pkts": 4,
+  "conn_state": "SF"
+}

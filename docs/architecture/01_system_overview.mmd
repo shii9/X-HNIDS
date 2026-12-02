@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph R["RESEARCH PLANE — TRAINING AND VALIDATION (OFFLINE)"]
+    direction TB
+    R1["UNSW-NB15 Official Dev + Locked Test"] --> R2["Data integrity + 13 engineered features"]
+    R2 --> R3["ANOVA + MI + RF + XGB-SHAP consensus"]
+    R3 --> R4["Three-branch training + group-safe OOF"]
+    R4 --> R5["CatBoost stacking + probability calibration"]
+    R5 --> R6["Locked test, ablations, XAI + robustness"]
+    R6 --> R7["Approved frozen model bundle"]
+  end
+  subgraph O["OPERATIONS PLANE — SENSOR TO SOC (ONLINE)"]
+    direction TB
+    O1["Live/SPAN traffic | PCAP | Isolated lab"] --> O2["Zeek / NFStream flow telemetry"]
+    O1 --> O3["Suricata signatures"]
+    O2 --> O4["Feature contract + parity gate"]
+    O4 --> O5["Frozen DT+IF | XGB+RF+ET | ResMLP+TabNet"]
+    O5 --> O6["Frozen CatBoost + calibration + abstention"]
+    O6 --> O7["Correlation and evidence policy"]
+    O3 --> O7
+    O7 --> O8["Alerts + cases + asynchronous XAI"]
+    O8 --> O9["SOC UI | audit storage | SIEM export"]
+  end
+  subgraph G["GOVERNED FEEDBACK — NO AUTOMATIC RETRAINING"]
+    direction TB
+    G1["Reviewed analyst labels + ground truth"] --> G2["Quarantine + QA + independent retraining"]
+    G2 --> G3["Holdout test + approval + shadow + rollback"]
+  end
+  R7 -. "approved deploy" .-> O4
+  O8 -. "reviewed evidence only" .-> G1
+  G3 -. "future model candidate" .-> R7
+  classDef blue fill:#e7f2fa,stroke:#2d729b,color:#13324c
+  classDef green fill:#eaf5ee,stroke:#3d8b57,color:#173b24
+  classDef amber fill:#fff3dc,stroke:#bf832e,color:#513811
+  class R1,R2,R3,R4,R5,R6,R7 blue
+  class O1,O2,O3,O4,O5,O6,O7,O8,O9 green
+  class G1,G2,G3 amber
