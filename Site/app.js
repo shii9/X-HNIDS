@@ -14,18 +14,19 @@ python -m pytest backend/tests -q
 cd frontend && npm run build`,
 };
 
-// Theme toggle (persisted)
+// Dark / Light theme toggle (defaults to dark like Portfolio)
 const rootEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("xhnids-site-theme");
-if (savedTheme === "dark" || savedTheme === "light") {
-  rootEl.setAttribute("data-theme", savedTheme);
+if (savedTheme === "light") {
+  rootEl.classList.remove("dark");
+} else {
+  rootEl.classList.add("dark");
 }
 
 themeToggle?.addEventListener("click", () => {
-  const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  rootEl.setAttribute("data-theme", next);
-  localStorage.setItem("xhnids-site-theme", next);
+  const isDark = rootEl.classList.toggle("dark");
+  localStorage.setItem("xhnids-site-theme", isDark ? "dark" : "light");
 });
 
 // Mobile menu
