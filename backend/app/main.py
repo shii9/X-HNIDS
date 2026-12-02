@@ -11,7 +11,7 @@ if os.getenv("XHNIDS_ENV") != "test":
     _env_path = Path(__file__).resolve().parents[2] / ".env"
     if _env_path.is_file():
         load_dotenv(_env_path)
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
@@ -43,15 +43,8 @@ app = FastAPI(title='X-HNIDS Starter API', version='0.1.0',
 origins = [o.strip() for o in os.getenv('CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173,https://shii9.github.io').split(',') if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=['GET','POST','PATCH','DELETE','OPTIONS'],
                    allow_headers=['Content-Type','Authorization','X-Sensor-ID','X-Admin-Token','X-Request-ID'],
+                   allow_private_network=True,
                    expose_headers=['X-Request-ID'])
-
-
-@app.middleware('http')
-async def private_network_access_middleware(request: Request, call_next):
-    response = await call_next(request)
-    if request.headers.get('access-control-request-private-network') == 'true':
-        response.headers['Access-Control-Allow-Private-Network'] = 'true'
-    return response
 app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_REQUEST_BYTES)
 app.add_middleware(
     BodySizeLimitMiddleware,
