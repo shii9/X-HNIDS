@@ -15,9 +15,10 @@ X-HNIDS is a 10-level, fail-closed **Explainable Hybrid Network Intrusion Detect
 
 ## Dataset
 
-X-HNIDS is developed and benchmarked against the official **UNSW-NB15** network intrusion dataset:
+X-HNIDS is developed and benchmarked against the **UNSW-NB15** network intrusion dataset:
 
-- **Dataset Homepage:** [UNSW-NB15 Dataset — UNSW Canberra Cyber Range Lab](https://research.unsw.edu.au/projects/unsw-nb15-dataset)
+- **Dataset Link (Kaggle):** [UNSW-NB15 Dataset on Kaggle (`mrwellsdavid/unsw-nb15`)](https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15)
+- **Official Source:** [UNSW Canberra Cyber Range Lab — UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset)
 - **Official Split:** `175,341` training/development records and `82,332` locked test records
 - **Target Classes (10):** `Normal`, `Analysis`, `Backdoors`, `DoS`, `Exploits`, `Fuzzers`, `Generic`, `Reconnaissance`, `Shellcode`, `Worms`
 - **Feature Pipeline:** 13 deterministic engineered features and 25 consensus-selected features (via ANOVA, Mutual Information, Random Forest, and XGBoost-SHAP), with strict offline/live parity validation before scoring.
@@ -131,7 +132,8 @@ cd frontend && npm run build
 
 ## Official References
 
-- **UNSW-NB15 Dataset:** https://research.unsw.edu.au/projects/unsw-nb15-dataset
+- **UNSW-NB15 Dataset (Kaggle):** https://www.kaggle.com/datasets/mrwellsdavid/unsw-nb15
+- **UNSW-NB15 Official Source:** https://research.unsw.edu.au/projects/unsw-nb15-dataset
 - **Zeek Connection Logs:** https://docs.zeek.org/en/master/reference/logs/conn.html
 - **Suricata EVE JSON:** https://docs.suricata.io/en/latest/output/eve/eve-json-output.html
 - **MLflow Model Registry:** https://mlflow.org/docs/latest/ml/model-registry/
