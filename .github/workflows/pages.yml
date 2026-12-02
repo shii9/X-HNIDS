@@ -32,6 +32,10 @@ jobs:
         env:
           VITE_BASE_PATH: /X-HNIDS/
         run: npm run build
+      - name: Include Google-Sites-style landing page under /site/
+        run: |
+          mkdir -p frontend/dist/site
+          cp -r Site/* frontend/dist/site/
       - name: Add .nojekyll
         run: touch frontend/dist/.nojekyll
       - name: Publish to gh-pages branch
